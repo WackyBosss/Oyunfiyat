@@ -1,0 +1,4005 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>OyunFiyat — Oyun Fiyat Karşılaştırma</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* ==========================================================================
+       OyunFiyat — iOS 27 Liquid Glass & Balonumsu Oyun Arayüzü
+       Otomatik sistem teması, tek sekmede PS / Xbox / Nintendo Dünya fiyatları.
+       ========================================================================== */
+    :root {
+      --font-display: 'Outfit', 'SF Pro Rounded', ui-rounded, -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+
+      --bg-outer: radial-gradient(circle at 18% 18%, #e0e7ff 0%, #f5f3ff 42%, #ffe4e6 100%);
+      --bg-app: #EEF1F8;
+      --bg-card: rgba(255, 255, 255, 0.72);
+      --bg-card-solid: #FFFFFF;
+      --bg-secondary: rgba(226, 232, 240, 0.78);
+      --bg-input: rgba(255, 255, 255, 0.58);
+      --bg-glass-header: rgba(238, 241, 248, 0.52);
+      --bg-glass-nav: rgba(255, 255, 255, 0.22);
+      --bg-glass-lens: rgba(255, 255, 255, 0.64);
+      --bg-sheet: rgba(243, 245, 251, 0.90);
+
+      --text-primary: #141726;
+      --text-secondary: #4B5268;
+      --text-tertiary: #6C748C;
+
+      --border-subtle: rgba(255, 255, 255, 0.82);
+      --border-strong: rgba(148, 163, 184, 0.34);
+
+      --accent: #5B5CE6;
+      --accent-soft: rgba(91, 92, 230, 0.14);
+      --accent-text: #4338CA;
+      --rose: #FF4778;
+      --rose-soft: rgba(255, 71, 120, 0.14);
+      --mint: #10B981;
+      --mint-soft: rgba(16, 185, 129, 0.15);
+      --mint-text: #047857;
+      --amber: #F59E0B;
+      --amber-soft: rgba(245, 158, 11, 0.16);
+      --amber-text: #B45309;
+
+      --ps-color: #0070D1;
+      --ps-soft: rgba(0, 112, 209, 0.14);
+      --ps-text: #005BB5;
+
+      --xbox-color: #107C10;
+      --xbox-soft: rgba(16, 124, 16, 0.14);
+      --xbox-text: #0B610B;
+
+      --nin-color: #E60012;
+      --nin-soft: rgba(230, 0, 18, 0.13);
+      --nin-text: #C4000F;
+
+      --steam-color: #1B2838;
+      --steam-soft: rgba(27, 40, 56, 0.13);
+      --steam-text: #1B2838;
+
+      --epic-color: #2B2D42;
+      --epic-soft: rgba(43, 45, 66, 0.13);
+      --epic-text: #2B2D42;
+
+      --glass-highlight: inset 0 1.5px 1px rgba(255, 255, 255, 0.92), inset 0 -1px 1px rgba(255, 255, 255, 0.30);
+      --liquid-rim-top: rgba(255, 255, 255, 0.96);
+      --liquid-rim-bottom: rgba(255, 255, 255, 0.38);
+      --liquid-ripple-core: rgba(255, 255, 255, 0.84);
+      --liquid-ripple-tint: rgba(91, 92, 230, 0.24);
+      --liquid-ring-color: rgba(255, 255, 255, 0.92);
+      --liquid-nav-ink: #1E2438;
+      --liquid-nav-shadow:
+        0 20px 44px -10px rgba(15, 23, 42, 0.28),
+        0 6px 16px rgba(15, 23, 42, 0.08),
+        inset 0 1.5px 1.5px rgba(255, 255, 255, 0.96),
+        inset 0 -1.5px 2px rgba(255, 255, 255, 0.42),
+        inset 1.5px 0 1.5px rgba(255, 255, 255, 0.48),
+        inset -1.5px 0 1.5px rgba(255, 255, 255, 0.42);
+
+      --shadow-card: 0 10px 26px -10px rgba(30, 41, 59, 0.14), 0 2px 6px rgba(30, 41, 59, 0.05), var(--glass-highlight);
+      --shadow-nav: var(--liquid-nav-shadow);
+      --shadow-frame: 0 34px 80px -16px rgba(15, 23, 42, 0.28), 0 0 0 11px #181A20;
+
+      --wallpaper-ink: #3730A3;
+      --wallpaper-opacity: 0.15;
+    }
+
+    html.dark {
+      --bg-outer: radial-gradient(circle at 20% 20%, #111827 0%, #090b12 52%, #13111c 100%);
+      --bg-app: #090B11;
+      --bg-card: rgba(24, 28, 42, 0.66);
+      --bg-card-solid: #1C1F2A;
+      --bg-secondary: rgba(46, 51, 68, 0.78);
+      --bg-input: rgba(34, 39, 54, 0.62);
+      --bg-glass-header: rgba(10, 13, 21, 0.52);
+      --bg-glass-nav: rgba(18, 22, 34, 0.28);
+      --bg-glass-lens: rgba(255, 255, 255, 0.18);
+      --bg-sheet: rgba(18, 21, 32, 0.90);
+
+      --text-primary: #F8FAFC;
+      --text-secondary: #B4BDD4;
+      --text-tertiary: #8E97B2;
+
+      --border-subtle: rgba(255, 255, 255, 0.16);
+      --border-strong: rgba(255, 255, 255, 0.24);
+
+      --accent: #7C7DFF;
+      --accent-soft: rgba(124, 125, 255, 0.20);
+      --accent-text: #C4C5FF;
+      --rose: #FF5C8A;
+      --rose-soft: rgba(255, 92, 138, 0.20);
+      --mint: #34D399;
+      --mint-soft: rgba(52, 211, 153, 0.18);
+      --mint-text: #6EE7B7;
+      --amber: #FBBF24;
+      --amber-soft: rgba(251, 191, 36, 0.18);
+      --amber-text: #FCD34D;
+
+      --ps-soft: rgba(56, 189, 248, 0.20);
+      --ps-text: #7DD3FC;
+
+      --xbox-soft: rgba(74, 222, 128, 0.20);
+      --xbox-text: #86EFAC;
+
+      --nin-soft: rgba(251, 113, 133, 0.22);
+      --nin-text: #FDA4AF;
+
+      --steam-soft: rgba(148, 163, 184, 0.20);
+      --steam-text: #E2E8F0;
+
+      --epic-soft: rgba(203, 213, 225, 0.18);
+      --epic-text: #F1F5F9;
+
+      --glass-highlight: inset 0 1px 0.5px rgba(255, 255, 255, 0.22), inset 0 -1px 1px rgba(255, 255, 255, 0.05);
+      --liquid-rim-top: rgba(255, 255, 255, 0.42);
+      --liquid-rim-bottom: rgba(255, 255, 255, 0.10);
+      --liquid-ripple-core: rgba(255, 255, 255, 0.52);
+      --liquid-ripple-tint: rgba(124, 125, 255, 0.28);
+      --liquid-ring-color: rgba(255, 255, 255, 0.68);
+      --liquid-nav-ink: #E2E8F0;
+      --liquid-nav-shadow:
+        0 22px 48px -8px rgba(0, 0, 0, 0.82),
+        0 4px 14px rgba(0, 0, 0, 0.45),
+        inset 0 1.5px 1.2px rgba(255, 255, 255, 0.34),
+        inset 0 -1.5px 2px rgba(255, 255, 255, 0.08),
+        inset 1.2px 0 1.2px rgba(255, 255, 255, 0.16),
+        inset -1.2px 0 1.2px rgba(255, 255, 255, 0.14);
+
+      --shadow-card: 0 12px 28px -10px rgba(0, 0, 0, 0.60), var(--glass-highlight);
+      --shadow-nav: var(--liquid-nav-shadow);
+      --shadow-frame: 0 34px 80px -16px rgba(0, 0, 0, 0.8), 0 0 0 11px #252834;
+
+      --wallpaper-ink: #818CF8;
+      --wallpaper-opacity: 0.20;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      font-family: var(--font-body);
+      background: var(--bg-outer);
+      color: var(--text-primary);
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Telefon Çerçevesi (Masaüstünde şık iPhone görünümü, mobilde tam ekran) */
+    .app-frame {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      max-width: 430px;
+      background: var(--bg-app);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    @media (min-width: 768px) {
+      .app-frame {
+        height: min(880px, 94vh);
+        border-radius: 48px;
+        box-shadow: var(--shadow-frame);
+      }
+    }
+
+    /* Platform Logolu Arka Plan Duvar Kağıdı (Yoğun & Net) */
+    .app-wallpaper {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      color: var(--wallpaper-ink);
+      opacity: var(--wallpaper-opacity);
+      filter: contrast(1.08);
+    }
+    .app-wallpaper svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Ana Kaydırma Alanı */
+    .scroll-area {
+      position: relative;
+      z-index: 2;
+      flex: 1;
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding-top: 12px;
+      padding-bottom: 104px;
+      scroll-behavior: smooth;
+    }
+    .scroll-area::-webkit-scrollbar {
+      width: 0;
+      height: 0;
+    }
+
+    /* Sabit Yüzen iOS 27 Liquid Glass Üst Kapsül (Alt menü ile birebir uyumlu) */
+    .ios-header {
+      position: sticky;
+      top: 10px;
+      z-index: 25;
+      margin: 0 12px 8px;
+      padding: 12px 14px 13px;
+      border-radius: 28px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, var(--bg-glass-nav) 45%, rgba(255, 255, 255, 0.08) 100%);
+      backdrop-filter: blur(22px) saturate(260%) brightness(1.07);
+      -webkit-backdrop-filter: blur(22px) saturate(260%) brightness(1.07);
+      border: 1px solid var(--liquid-rim-top);
+      box-shadow: var(--liquid-nav-shadow);
+      overflow: hidden;
+      transition: border-radius 0.36s cubic-bezier(0.28, 1.38, 0.42, 1), padding 0.3s ease, background 0.28s ease;
+    }
+    .ios-header.is-compact {
+      border-radius: 999px;
+      padding: 10px 12px 10px 22px;
+    }
+    html.dark .ios-header {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.11) 0%, var(--bg-glass-nav) 52%, rgba(255, 255, 255, 0.04) 100%);
+      backdrop-filter: blur(24px) saturate(240%) brightness(1.12);
+      -webkit-backdrop-filter: blur(24px) saturate(240%) brightness(1.12);
+      border-color: rgba(255, 255, 255, 0.22);
+    }
+    .ios-header::before {
+      content: '';
+      position: absolute;
+      inset: 1px;
+      border-radius: inherit;
+      pointer-events: none;
+      background: linear-gradient(165deg, rgba(255, 255, 255, 0.48) 0%, rgba(255, 255, 255, 0.04) 36%, rgba(255, 255, 255, 0.0) 64%, rgba(255, 255, 255, 0.22) 100%);
+      opacity: 0.7;
+      z-index: 0;
+    }
+    html.dark .ios-header::before {
+      opacity: 0.36;
+    }
+
+    .header-top {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .header-title-wrap {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .header-title {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: -0.5px;
+      line-height: 1.08;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      text-shadow: 0 1px 8px rgba(255, 255, 255, 0.28);
+    }
+    html.dark .header-title {
+      text-shadow: 0 1px 10px rgba(0, 0, 0, 0.42);
+    }
+
+    .header-subtitle {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Tema Geçiş Hap Butonu (Oto / Açık / Koyu) */
+    .theme-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 8px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--liquid-rim-top);
+      background: var(--bg-glass-lens);
+      backdrop-filter: blur(18px) saturate(210%);
+      -webkit-backdrop-filter: blur(18px) saturate(210%);
+      color: var(--text-primary);
+      font-family: var(--font-display);
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 6px 16px -6px rgba(15, 23, 42, 0.22), var(--glass-highlight);
+      flex-shrink: 0;
+      transition: transform 0.24s cubic-bezier(0.28, 1.48, 0.42, 1), background 0.2s ease;
+    }
+    .theme-pill:active { transform: scale(0.92); }
+    .theme-pill svg { width: 14px; height: 14px; }
+
+    /* Dünya Platform Seçici (PlayStation · Xbox · Nintendo) */
+    .world-platform-switcher {
+      position: relative;
+      z-index: 1;
+      margin-top: 11px;
+      display: none;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
+      padding: 4px;
+      border-radius: 999px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      box-shadow: inset 0 1px 3px rgba(15, 23, 42, 0.08);
+    }
+    .world-plat-btn {
+      border: none;
+      background: transparent;
+      border-radius: 999px;
+      padding: 8px 6px;
+      font-family: var(--font-display);
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--text-secondary);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      transition: transform 0.24s cubic-bezier(0.28, 1.48, 0.42, 1), background 0.22s ease, color 0.22s ease, box-shadow 0.22s ease;
+    }
+    .world-plat-btn:active { transform: scale(0.93); }
+    .world-plat-btn.active-ps {
+      background: linear-gradient(135deg, #0EA5E9, #0070D1);
+      color: #FFFFFF;
+      box-shadow: 0 6px 16px -4px rgba(0, 112, 209, 0.50);
+    }
+    .world-plat-btn.active-xbox {
+      background: linear-gradient(135deg, #22C55E, #107C10);
+      color: #FFFFFF;
+      box-shadow: 0 6px 16px -4px rgba(16, 124, 16, 0.48);
+    }
+    .world-plat-btn.active-nin {
+      background: linear-gradient(135deg, #FB7185, #E60012);
+      color: #FFFFFF;
+      box-shadow: 0 6px 16px -4px rgba(230, 0, 18, 0.48);
+    }
+
+    /* Arama Çubuğu & Kontroller */
+    .search-wrap {
+      position: relative;
+      z-index: 1;
+      margin-top: 10px;
+      display: none;
+    }
+    .search-wrap svg {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 16px;
+      height: 16px;
+      color: var(--text-tertiary);
+      pointer-events: none;
+    }
+    .search-input {
+      width: 100%;
+      padding: 10px 14px 10px 38px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-input);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 600;
+      outline: none;
+      box-shadow: inset 0 1px 3px rgba(15, 23, 42, 0.06);
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+    .search-input::placeholder { color: var(--text-tertiary); }
+    .search-input:focus {
+      border-color: var(--accent);
+      background: var(--bg-card);
+    }
+
+    /* Platform Filtreleri ve Tam Genişlikli Sıralama Satırı */
+    .controls-row {
+      position: relative;
+      z-index: 1;
+      margin-top: 8px;
+      display: none;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 7px;
+      width: 100%;
+      min-width: 0;
+    }
+    .chips-scroll {
+      width: 100%;
+      min-width: 0;
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 1px 1px 2px;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+    .chips-scroll::-webkit-scrollbar { display: none; }
+
+    .chip-btn {
+      flex-shrink: 0;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-family: var(--font-display);
+      font-size: 11px;
+      font-weight: 800;
+      white-space: nowrap;
+      cursor: pointer;
+      box-shadow: var(--glass-highlight);
+      transition: transform 0.2s cubic-bezier(0.28, 1.48, 0.42, 1), background 0.2s ease, color 0.2s ease;
+    }
+    .chip-btn:active { transform: scale(0.92); }
+    .chip-btn.active {
+      background: var(--accent);
+      border-color: transparent;
+      color: #FFFFFF;
+      box-shadow: 0 6px 14px -4px rgba(91, 92, 230, 0.48);
+    }
+
+    /* iOS 27 Liquid Glass 3'lü Sıralama Seçici (Kesintisiz & Tam Sığan) */
+    .sort-segmented {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 4px;
+      padding: 3px;
+      width: 100%;
+      min-width: 0;
+      border-radius: 999px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      box-shadow: inset 0 1px 3px rgba(15, 23, 42, 0.08);
+    }
+    .sort-seg-btn {
+      border: none;
+      background: transparent;
+      border-radius: 999px;
+      padding: 6px 6px;
+      font-family: var(--font-display);
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--text-secondary);
+      cursor: pointer;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: transform 0.22s cubic-bezier(0.28, 1.48, 0.42, 1), background 0.22s ease, color 0.22s ease, box-shadow 0.22s ease;
+    }
+    .sort-seg-btn:active { transform: scale(0.94); }
+    .sort-seg-btn.active {
+      background: var(--bg-card-solid);
+      color: var(--accent-text);
+      box-shadow: 0 4px 12px -4px rgba(15, 23, 42, 0.20), var(--glass-highlight);
+    }
+    html.dark .sort-seg-btn.active {
+      background: rgba(255, 255, 255, 0.16);
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px -4px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.26);
+    }
+
+    /* Kur Bilgi Şeridi (Dünya Sekmesi) */
+    .rates-strip {
+      position: relative;
+      z-index: 1;
+      display: none;
+      gap: 6px;
+      overflow-x: auto;
+      margin-top: 9px;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+    .rates-strip::-webkit-scrollbar { display: none; }
+    .rate-pill {
+      flex-shrink: 0;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      box-shadow: var(--glass-highlight);
+    }
+    .rate-pill b {
+      font-family: var(--font-display);
+      color: var(--text-primary);
+      font-weight: 800;
+    }
+
+    /* İçerik Alanı */
+    .content-area {
+      padding: 14px 12px 24px;
+    }
+
+    .section-meta-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding: 0 3px;
+    }
+    .meta-count {
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--text-secondary);
+    }
+    .meta-action-btn {
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      color: var(--accent-text);
+      font-family: var(--font-display);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: var(--shadow-card);
+    }
+
+    /* ======================================================================
+       4 SÜTUNLU KARE OYUN IZGARASI (Keşfet & Dünya)
+       ====================================================================== */
+    .games-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .grid-game-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-card);
+      backdrop-filter: blur(18px) saturate(190%);
+      -webkit-backdrop-filter: blur(18px) saturate(190%);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 5px;
+      box-shadow: var(--shadow-card);
+      cursor: pointer;
+      overflow: hidden;
+      transition: transform 0.28s cubic-bezier(0.28, 1.5, 0.42, 1);
+    }
+    .grid-game-card:active { transform: scale(0.93); }
+
+    .grid-poster-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      border-radius: 13px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.35);
+    }
+
+    .poster-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 2;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+    .poster-img.loaded { opacity: 1; }
+
+    .poster-fallback {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      padding: 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #FFFFFF;
+    }
+    .poster-fallback-icon {
+      font-size: 20px;
+      margin-bottom: 3px;
+      filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.28));
+    }
+    .poster-fallback-label {
+      font-family: var(--font-display);
+      font-size: 9px;
+      font-weight: 900;
+      line-height: 1.1;
+      letter-spacing: -0.2px;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .grid-fav-btn {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      z-index: 4;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      background: rgba(15, 23, 42, 0.48);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: #FFFFFF;
+      font-size: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .grid-fav-btn.is-fav {
+      background: var(--rose);
+      border-color: rgba(255, 255, 255, 0.8);
+    }
+    .grid-fav-btn.pop {
+      animation: heartPop 0.36s cubic-bezier(0.28, 1.8, 0.4, 1);
+    }
+    @keyframes heartPop {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.38); }
+      100% { transform: scale(1); }
+    }
+
+    .grid-badge {
+      position: absolute;
+      bottom: 4px;
+      left: 4px;
+      z-index: 4;
+      padding: 2px 5px;
+      border-radius: 999px;
+      font-family: var(--font-display);
+      font-size: 8.5px;
+      font-weight: 900;
+      color: #FFFFFF;
+      background: rgba(16, 185, 129, 0.90);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28);
+      white-space: nowrap;
+      max-width: calc(100% - 8px);
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .grid-badge.track { background: rgba(91, 92, 230, 0.90); }
+    .grid-badge.ps-b { background: rgba(0, 112, 209, 0.92); }
+    .grid-badge.nin-b { background: rgba(230, 0, 18, 0.90); }
+    .grid-badge.tr-best { background: rgba(14, 165, 233, 0.92); }
+
+    .grid-alert-dot {
+      position: absolute;
+      top: 4px;
+      left: 4px;
+      z-index: 4;
+      font-size: 10px;
+      background: rgba(245, 158, 11, 0.92);
+      border-radius: 999px;
+      width: 18px;
+      height: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+    }
+
+    .grid-info {
+      padding: 5px 2px 2px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .grid-title {
+      font-family: var(--font-display);
+      font-size: 10px;
+      font-weight: 800;
+      line-height: 1.15;
+      color: var(--text-primary);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      min-height: 23px;
+    }
+    .grid-price {
+      font-family: var(--font-display);
+      font-size: 11px;
+      font-weight: 900;
+      color: var(--accent-text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .grid-price.is-mint { color: var(--mint-text); }
+    .grid-sub-tag {
+      font-size: 8.5px;
+      font-weight: 700;
+      color: var(--text-tertiary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* ======================================================================
+       FAVORİLER & GENİŞ OYUN KARTLARI
+       ====================================================================== */
+    .cards-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .game-card {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      background: var(--bg-card);
+      backdrop-filter: blur(20px) saturate(200%);
+      -webkit-backdrop-filter: blur(20px) saturate(200%);
+      border: 1px solid var(--border-subtle);
+      border-radius: 24px;
+      padding: 10px;
+      box-shadow: var(--shadow-card);
+      cursor: pointer;
+      transition: transform 0.25s cubic-bezier(0.28, 1.48, 0.42, 1);
+    }
+    .game-card:active { transform: scale(0.97); }
+
+    .card-poster-thumb {
+      position: relative;
+      width: 58px;
+      aspect-ratio: 3 / 4;
+      border-radius: 14px;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .card-main {
+      flex: 1;
+      min-width: 0;
+    }
+    .card-title {
+      font-family: var(--font-display);
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .card-meta {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+    .card-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 6px;
+    }
+    .mini-pill {
+      font-family: var(--font-display);
+      font-size: 9.5px;
+      font-weight: 800;
+      padding: 3px 7px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-text);
+    }
+    .mini-pill.mint { background: var(--mint-soft); color: var(--mint-text); }
+    .mini-pill.amber { background: var(--amber-soft); color: var(--amber-text); }
+
+    .card-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .card-price-big {
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--text-primary);
+    }
+    .card-fav-circle {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1px solid var(--border-subtle);
+      background: var(--rose-soft);
+      color: var(--rose);
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    /* ======================================================================
+       GÜNDEM SEKMESİ (BENTO GRID & ALT SAYFALAR)
+       ====================================================================== */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .bento-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 122px;
+      padding: 14px;
+      border-radius: 26px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      backdrop-filter: blur(22px) saturate(210%);
+      -webkit-backdrop-filter: blur(22px) saturate(210%);
+      box-shadow: var(--shadow-card);
+      cursor: pointer;
+      overflow: hidden;
+      transition: transform 0.28s cubic-bezier(0.28, 1.48, 0.42, 1);
+    }
+    .bento-card:active { transform: scale(0.95); }
+    .bento-card.wide {
+      grid-column: span 2;
+      min-height: 104px;
+      flex-direction: row;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .bento-icon-wrap {
+      width: 40px;
+      height: 40px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      margin-bottom: 10px;
+      box-shadow: 0 6px 14px -4px rgba(15, 23, 42, 0.16);
+      flex-shrink: 0;
+    }
+    .bento-card.wide .bento-icon-wrap {
+      width: 48px;
+      height: 48px;
+      font-size: 24px;
+      margin-bottom: 0;
+    }
+    .bento-title {
+      font-family: var(--font-display);
+      font-size: 14.5px;
+      font-weight: 900;
+      color: var(--text-primary);
+      line-height: 1.16;
+    }
+    .bento-desc {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-top: 3px;
+      line-height: 1.3;
+    }
+    .bento-count {
+      align-self: flex-start;
+      margin-top: 8px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-family: var(--font-display);
+      font-size: 9.5px;
+      font-weight: 800;
+      background: var(--bg-secondary);
+      color: var(--text-primary);
+    }
+    .bento-card.wide .bento-body { flex: 1; min-width: 0; }
+    .bento-card.wide .bento-arrow {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--text-tertiary);
+    }
+
+    .hub-sub-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .hub-back-btn {
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      color: var(--accent-text);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: var(--shadow-card);
+    }
+    .hub-sub-title {
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 900;
+      color: var(--text-primary);
+    }
+
+    .hub-item-card {
+      background: var(--bg-card);
+      backdrop-filter: blur(20px) saturate(200%);
+      -webkit-backdrop-filter: blur(20px) saturate(200%);
+      border: 1px solid var(--border-subtle);
+      border-radius: 22px;
+      padding: 13px;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 10px;
+    }
+    .hub-item-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 5px;
+    }
+    .hub-tag {
+      font-family: var(--font-display);
+      font-size: 10px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-text);
+    }
+    .hub-tag.mint { background: var(--mint-soft); color: var(--mint-text); }
+    .hub-tag.amber { background: var(--amber-soft); color: var(--amber-text); }
+    .hub-tag.rose { background: var(--rose-soft); color: var(--rose); }
+    .hub-date {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--text-tertiary);
+    }
+    .hub-item-title {
+      font-family: var(--font-display);
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.25;
+    }
+    .hub-item-desc {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      line-height: 1.45;
+      margin-top: 4px;
+    }
+    .hub-item-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+    .hub-action-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      border: 1px solid var(--border-subtle);
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-family: var(--font-display);
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .hub-action-btn.solid {
+      background: var(--accent);
+      border-color: transparent;
+      color: #FFFFFF;
+    }
+    .hub-action-btn.reminded {
+      background: var(--mint-soft);
+      color: var(--mint-text);
+    }
+
+    .spoiler-box {
+      margin-top: 8px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: var(--bg-input);
+      border: 1px dashed var(--border-strong);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-primary);
+      line-height: 1.45;
+    }
+    .spoiler-box.blurred {
+      filter: blur(5.5px);
+      user-select: none;
+    }
+    .spoiler-toggle-btn {
+      border: 1px solid var(--border-subtle);
+      background: var(--amber-soft);
+      color: var(--amber-text);
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-family: var(--font-display);
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+
+    /* Boş Durum */
+    .empty-state {
+      display: none;
+      text-align: center;
+      padding: 46px 24px;
+      background: var(--bg-card);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--border-subtle);
+      border-radius: 28px;
+      box-shadow: var(--shadow-card);
+      margin-top: 10px;
+    }
+    .empty-emoji { font-size: 40px; margin-bottom: 10px; }
+    .empty-title {
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 900;
+      color: var(--text-primary);
+    }
+    .empty-desc {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      margin-top: 5px;
+      line-height: 1.45;
+    }
+
+    /* ======================================================================
+       SÜZÜLEN iOS 27 ŞEFFAF LIQUID GLASS ALT MENÜ + KAYAN MERCEK
+       ====================================================================== */
+    .floating-nav {
+      position: absolute;
+      bottom: 14px;
+      left: 14px;
+      right: 14px;
+      z-index: 35;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, var(--bg-glass-nav) 45%, rgba(255, 255, 255, 0.08) 100%);
+      backdrop-filter: blur(22px) saturate(260%) brightness(1.07);
+      -webkit-backdrop-filter: blur(22px) saturate(260%) brightness(1.07);
+      border-radius: 999px;
+      padding: 6px;
+      box-shadow: var(--liquid-nav-shadow);
+      border: 1px solid var(--liquid-rim-top);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      touch-action: none;
+      user-select: none;
+      transition: transform 0.34s cubic-bezier(0.28, 1.45, 0.42, 1), box-shadow 0.28s ease;
+      overflow: visible;
+    }
+    html.dark .floating-nav {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.11) 0%, var(--bg-glass-nav) 52%, rgba(255, 255, 255, 0.04) 100%);
+      backdrop-filter: blur(24px) saturate(240%) brightness(1.12);
+      -webkit-backdrop-filter: blur(24px) saturate(240%) brightness(1.12);
+      border-color: rgba(255, 255, 255, 0.22);
+    }
+    .floating-nav::before {
+      content: '';
+      position: absolute;
+      inset: 1px;
+      border-radius: 999px;
+      pointer-events: none;
+      background: linear-gradient(165deg, rgba(255, 255, 255, 0.48) 0%, rgba(255, 255, 255, 0.04) 36%, rgba(255, 255, 255, 0.0) 64%, rgba(255, 255, 255, 0.22) 100%);
+      opacity: 0.7;
+      z-index: 0;
+    }
+    html.dark .floating-nav::before { opacity: 0.36; }
+    .floating-nav.scrubbing { transform: scale(1.032) translateY(-2px); }
+
+    .nav-liquid-indicator {
+      position: absolute;
+      top: 6px;
+      bottom: 6px;
+      left: 0;
+      width: 80px;
+      border-radius: 999px;
+      pointer-events: none;
+      z-index: 1;
+      background: radial-gradient(circle at 30% 18%, rgba(255, 255, 255, 0.90) 0%, var(--bg-glass-lens) 48%, rgba(91, 92, 230, 0.16) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.90);
+      box-shadow:
+        0 8px 20px -6px rgba(91, 92, 230, 0.34),
+        inset 0 2px 3px rgba(255, 255, 255, 0.95),
+        inset 0 -2px 4px rgba(91, 92, 230, 0.14);
+      backdrop-filter: blur(16px) saturate(210%);
+      -webkit-backdrop-filter: blur(16px) saturate(210%);
+      transform-origin: center center;
+      transition:
+        transform 0.44s cubic-bezier(0.26, 1.38, 0.38, 1),
+        width 0.38s cubic-bezier(0.26, 1.38, 0.38, 1),
+        background 0.28s ease,
+        box-shadow 0.28s ease,
+        border-color 0.28s ease;
+      will-change: transform, width;
+      overflow: hidden;
+    }
+    html.dark .nav-liquid-indicator {
+      background: radial-gradient(circle at 32% 20%, rgba(255, 255, 255, 0.32) 0%, rgba(255, 255, 255, 0.11) 52%, rgba(124, 125, 255, 0.22) 100%);
+      border-color: rgba(255, 255, 255, 0.36);
+      box-shadow:
+        0 10px 24px -6px rgba(124, 125, 255, 0.45),
+        inset 0 1.5px 2px rgba(255, 255, 255, 0.42),
+        inset 0 -2px 5px rgba(0, 0, 0, 0.32);
+    }
+    .nav-liquid-indicator::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: linear-gradient(120deg, transparent 20%, rgba(255, 255, 255, 0.58) 48%, transparent 74%);
+      transform: translateX(-110%);
+      opacity: 0;
+    }
+    .nav-liquid-indicator.morphing::after {
+      animation: liquidLensSweep 0.52s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes liquidLensSweep {
+      0% { transform: translateX(-110%); opacity: 0.9; }
+      100% { transform: translateX(120%); opacity: 0; }
+    }
+    .nav-liquid-indicator.tint-ps {
+      background: radial-gradient(circle at 30% 18%, rgba(255, 255, 255, 0.90) 0%, rgba(14, 165, 233, 0.24) 55%, rgba(0, 112, 209, 0.30) 100%);
+      box-shadow: 0 8px 22px -6px rgba(0, 112, 209, 0.48), inset 0 2px 3px rgba(255, 255, 255, 0.92), inset 0 -2px 4px rgba(0, 112, 209, 0.18);
+    }
+    .nav-liquid-indicator.tint-xbox {
+      background: radial-gradient(circle at 30% 18%, rgba(255, 255, 255, 0.90) 0%, rgba(34, 197, 94, 0.24) 55%, rgba(16, 124, 16, 0.30) 100%);
+      box-shadow: 0 8px 22px -6px rgba(16, 124, 16, 0.48), inset 0 2px 3px rgba(255, 255, 255, 0.92), inset 0 -2px 4px rgba(16, 124, 16, 0.18);
+    }
+    .nav-liquid-indicator.tint-nin {
+      background: radial-gradient(circle at 30% 18%, rgba(255, 255, 255, 0.90) 0%, rgba(251, 113, 133, 0.26) 55%, rgba(230, 0, 18, 0.28) 100%);
+      box-shadow: 0 8px 22px -6px rgba(230, 0, 18, 0.46), inset 0 2px 3px rgba(255, 255, 255, 0.92), inset 0 -2px 4px rgba(230, 0, 18, 0.18);
+    }
+    .nav-liquid-indicator.tint-fav {
+      background: radial-gradient(circle at 30% 18%, rgba(255, 255, 255, 0.92) 0%, rgba(255, 71, 120, 0.22) 56%, rgba(255, 71, 120, 0.26) 100%);
+      box-shadow: 0 8px 22px -6px rgba(255, 71, 120, 0.42), inset 0 2px 3px rgba(255, 255, 255, 0.94), inset 0 -2px 4px rgba(255, 71, 120, 0.18);
+    }
+    html.dark .nav-liquid-indicator.tint-ps {
+      background: radial-gradient(circle at 32% 18%, rgba(255, 255, 255, 0.30) 0%, rgba(14, 165, 233, 0.28) 60%, rgba(0, 112, 209, 0.34) 100%);
+    }
+    html.dark .nav-liquid-indicator.tint-xbox {
+      background: radial-gradient(circle at 32% 18%, rgba(255, 255, 255, 0.30) 0%, rgba(34, 197, 94, 0.28) 60%, rgba(16, 124, 16, 0.34) 100%);
+    }
+    html.dark .nav-liquid-indicator.tint-nin {
+      background: radial-gradient(circle at 32% 18%, rgba(255, 255, 255, 0.30) 0%, rgba(251, 113, 133, 0.28) 60%, rgba(230, 0, 18, 0.34) 100%);
+    }
+    html.dark .nav-liquid-indicator.tint-fav {
+      background: radial-gradient(circle at 32% 18%, rgba(255, 255, 255, 0.30) 0%, rgba(255, 71, 120, 0.28) 60%, rgba(225, 29, 72, 0.34) 100%);
+    }
+    .nav-liquid-indicator.scrubbing-direct {
+      transition: background 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .nav-btn {
+      position: relative;
+      z-index: 2;
+      border: none;
+      background: transparent;
+      border-radius: 999px;
+      padding: 8px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      color: var(--liquid-nav-ink);
+      opacity: 0.72;
+      font-family: var(--font-display);
+      cursor: pointer;
+      transition: color 0.24s ease, opacity 0.22s ease, transform 0.32s cubic-bezier(0.28, 1.48, 0.42, 1);
+    }
+    .nav-btn:active { transform: scale(0.90); }
+    .nav-btn.active { opacity: 1; color: var(--accent-text); }
+    .nav-btn.active svg {
+      transform: translateY(-1.5px) scale(1.12);
+      filter: drop-shadow(0 3px 6px rgba(91, 92, 230, 0.26));
+    }
+    .nav-btn.active.nav-world-ps { color: var(--ps-text); }
+    .nav-btn.active.nav-world-ps svg { filter: drop-shadow(0 3px 6px rgba(0, 112, 209, 0.32)); }
+    .nav-btn.active.nav-world-xbox { color: var(--xbox-text); }
+    .nav-btn.active.nav-world-xbox svg { filter: drop-shadow(0 3px 6px rgba(16, 124, 16, 0.32)); }
+    .nav-btn.active.nav-world-nin { color: var(--nin-text); }
+    .nav-btn.active.nav-world-nin svg { filter: drop-shadow(0 3px 6px rgba(230, 0, 18, 0.32)); }
+    .nav-btn.active[data-tab="favorites"] { color: var(--rose); }
+    .nav-btn.active[data-tab="favorites"] svg { filter: drop-shadow(0 3px 6px rgba(255, 71, 120, 0.32)); }
+    .nav-btn svg {
+      width: 20px;
+      height: 20px;
+      transition: transform 0.34s cubic-bezier(0.28, 1.56, 0.42, 1), filter 0.26s ease;
+    }
+    .nav-btn span {
+      font-size: 10.5px;
+      font-weight: 800;
+    }
+
+    .fav-badge {
+      position: absolute;
+      top: 3px;
+      right: 18%;
+      min-width: 16px;
+      height: 16px;
+      padding: 0 4px;
+      border-radius: 999px;
+      background: var(--rose);
+      color: #FFFFFF;
+      font-size: 9px;
+      font-weight: 900;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 6px rgba(255, 71, 120, 0.45);
+    }
+    .fav-badge.visible { display: flex; }
+
+    /* ======================================================================
+       iOS BOTTOM SHEET (DETAY, DÜNYA FİYATLARI & FİYAT ALARMI)
+       ====================================================================== */
+    .sheet-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 50;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      pointer-events: none;
+    }
+    .sheet-overlay.open { pointer-events: auto; }
+
+    .sheet-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.36);
+      backdrop-filter: blur(0px) saturate(140%);
+      -webkit-backdrop-filter: blur(0px) saturate(140%);
+      opacity: 0;
+      transition: opacity 0.32s ease, backdrop-filter 0.36s ease, -webkit-backdrop-filter 0.36s ease;
+    }
+    .sheet-overlay.open .sheet-backdrop {
+      opacity: 1;
+      backdrop-filter: blur(12px) saturate(180%);
+      -webkit-backdrop-filter: blur(12px) saturate(180%);
+    }
+
+    .sheet-panel {
+      position: relative;
+      z-index: 2;
+      background: var(--bg-sheet);
+      backdrop-filter: blur(32px) saturate(220%);
+      -webkit-backdrop-filter: blur(32px) saturate(220%);
+      border-top-left-radius: 36px;
+      border-top-right-radius: 36px;
+      max-height: 88%;
+      display: flex;
+      flex-direction: column;
+      transform: translateY(106%) scale(0.92);
+      transform-origin: center bottom;
+      opacity: 0.72;
+      transition: transform 0.46s cubic-bezier(0.20, 1.18, 0.34, 1), opacity 0.28s ease;
+      box-shadow: 0 -22px 54px rgba(0, 0, 0, 0.28), inset 0 1.5px 1px var(--liquid-rim-top);
+      border-top: 1px solid var(--liquid-rim-top);
+    }
+    .sheet-overlay.open .sheet-panel {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+    }
+
+    .sheet-grabber {
+      width: 42px;
+      height: 5px;
+      border-radius: 999px;
+      background: var(--border-strong);
+      margin: 10px auto 4px;
+      flex-shrink: 0;
+    }
+
+    .sheet-content {
+      padding: 10px 16px 28px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .sheet-content::-webkit-scrollbar { width: 0; }
+
+    .sheet-hero {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .sheet-poster {
+      position: relative;
+      width: 72px;
+      aspect-ratio: 3 / 4;
+      border-radius: 16px;
+      overflow: hidden;
+      flex-shrink: 0;
+      box-shadow: 0 10px 22px -6px rgba(15, 23, 42, 0.28);
+    }
+    .sheet-hero-body { flex: 1; min-width: 0; }
+    .sheet-title {
+      font-family: var(--font-display);
+      font-size: 19px;
+      font-weight: 900;
+      line-height: 1.15;
+      color: var(--text-primary);
+    }
+    .sheet-sub {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-top: 3px;
+    }
+    .sheet-close-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-secondary);
+      color: var(--text-primary);
+      font-size: 15px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      align-self: flex-start;
+    }
+
+    .sheet-hero-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+      flex-wrap: wrap;
+    }
+    .sheet-fav-pill {
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-family: var(--font-display);
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .sheet-fav-pill.active {
+      background: var(--rose-soft);
+      color: var(--rose);
+      border-color: rgba(255, 71, 120, 0.35);
+    }
+    .score-pill {
+      background: var(--mint-soft);
+      color: var(--mint-text);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-family: var(--font-display);
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .eval-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow-card);
+    }
+    .eval-title {
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: 900;
+      color: var(--accent-text);
+      margin-bottom: 4px;
+    }
+    .eval-text {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      line-height: 1.42;
+    }
+
+    .sheet-section-title {
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 900;
+      color: var(--text-primary);
+      margin: 14px 0 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .sheet-world-tabs {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .sheet-world-tab {
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-family: var(--font-display);
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .sheet-world-tab.active {
+      background: var(--accent);
+      border-color: transparent;
+      color: #FFFFFF;
+    }
+
+    /* Mağaza Fiyat Satırı */
+    .store-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 10px 12px;
+      margin-bottom: 7px;
+      box-shadow: var(--glass-highlight);
+    }
+    .store-row.is-best {
+      border-color: rgba(16, 185, 129, 0.55);
+      background: linear-gradient(135deg, var(--mint-soft), var(--bg-card));
+    }
+    .store-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+      flex: 1;
+    }
+    .store-flag {
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+    .store-name {
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .best-chip {
+      font-size: 9px;
+      font-weight: 900;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: var(--mint);
+      color: #FFFFFF;
+    }
+    .store-sub {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-top: 1px;
+    }
+    .store-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .store-price-col {
+      text-align: right;
+    }
+    .store-tl {
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 900;
+      color: var(--text-primary);
+    }
+    .store-diff {
+      font-size: 10px;
+      font-weight: 800;
+    }
+    .store-diff.cheaper { color: var(--mint-text); }
+    .store-diff.pricier { color: var(--rose); }
+    .store-diff.ref { color: var(--ps-text); }
+
+    .store-go-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 7px 11px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #FFFFFF;
+      font-family: var(--font-display);
+      font-size: 10.5px;
+      font-weight: 800;
+      text-decoration: none;
+      white-space: nowrap;
+      box-shadow: 0 5px 12px -4px rgba(91, 92, 230, 0.5);
+    }
+    .store-go-btn.ps { background: #0070D1; }
+    .store-go-btn.xbox { background: #107C10; }
+    .store-go-btn.nin { background: #E60012; }
+
+    /* Fiyat Düşüşü Bildirim Kartı */
+    .alert-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 22px;
+      padding: 13px;
+      margin-top: 12px;
+      box-shadow: var(--shadow-card);
+    }
+    .alert-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .alert-title {
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 900;
+      color: var(--text-primary);
+    }
+    .alert-desc {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .ios-switch {
+      position: relative;
+      display: inline-block;
+      width: 46px;
+      height: 27px;
+      flex-shrink: 0;
+    }
+    .ios-switch input { opacity: 0; width: 0; height: 0; }
+    .ios-switch-track {
+      position: absolute;
+      inset: 0;
+      border-radius: 999px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-strong);
+      cursor: pointer;
+      transition: background 0.24s ease;
+    }
+    .ios-switch-track::after {
+      content: '';
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 21px;
+      height: 21px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+      transition: transform 0.28s cubic-bezier(0.28, 1.5, 0.42, 1);
+    }
+    .ios-switch input:checked + .ios-switch-track {
+      background: var(--mint);
+      border-color: transparent;
+    }
+    .ios-switch input:checked + .ios-switch-track::after {
+      transform: translateX(19px);
+    }
+
+    .alert-controls {
+      margin-top: 11px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-subtle);
+    }
+    .alert-target-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .alert-target-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+    .alert-num-input {
+      width: 106px;
+      text-align: right;
+      padding: 6px 10px;
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-input);
+      color: var(--text-primary);
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 800;
+      outline: none;
+    }
+    .alert-slider {
+      width: 100%;
+      accent-color: var(--mint);
+      margin-bottom: 8px;
+      cursor: pointer;
+    }
+    .alert-presets {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .alert-preset-btn {
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-secondary);
+      color: var(--text-primary);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-family: var(--font-display);
+      font-size: 10.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .alert-test-btn {
+      width: 100%;
+      border: none;
+      border-radius: 14px;
+      padding: 10px;
+      background: linear-gradient(135deg, var(--accent), #7C3AED);
+      color: #FFFFFF;
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 8px 18px -6px rgba(91, 92, 230, 0.52);
+    }
+
+    .region-disclaimer {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 16px;
+      background: var(--amber-soft);
+      color: var(--amber-text);
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
+    /* Toast & iOS Bildirim Banner'ı (Liquid Glass) */
+    .toast {
+      position: absolute;
+      bottom: 96px;
+      left: 50%;
+      transform: translate(-50%, 20px) scale(0.88);
+      z-index: 70;
+      background: rgba(20, 23, 38, 0.78);
+      backdrop-filter: blur(22px) saturate(210%);
+      -webkit-backdrop-filter: blur(22px) saturate(210%);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #FFFFFF;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.24s ease, transform 0.36s cubic-bezier(0.26, 1.45, 0.38, 1);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.32), inset 0 1px 1px rgba(255, 255, 255, 0.35);
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0) scale(1);
+    }
+
+    .ios-notif-banner {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      right: 12px;
+      z-index: 75;
+      background: var(--bg-card);
+      backdrop-filter: blur(28px) saturate(220%);
+      -webkit-backdrop-filter: blur(28px) saturate(220%);
+      border: 1px solid var(--liquid-rim-top);
+      border-radius: 26px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      box-shadow: 0 20px 44px rgba(15, 23, 42, 0.30), inset 0 1.5px 1px var(--liquid-rim-top);
+      transform: translateY(-135%) scale(0.92);
+      opacity: 0;
+      cursor: pointer;
+      transition: transform 0.44s cubic-bezier(0.24, 1.38, 0.38, 1), opacity 0.24s ease;
+    }
+    .ios-notif-banner.show {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+    }
+    .ios-notif-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--mint), #0EA5E9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 19px;
+      flex-shrink: 0;
+    }
+    .ios-notif-body { flex: 1; min-width: 0; }
+    .ios-notif-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--text-tertiary);
+    }
+    .ios-notif-title {
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 900;
+      color: var(--text-primary);
+      margin-top: 1px;
+    }
+    .ios-notif-msg {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-top: 1px;
+      line-height: 1.3;
+    }
+
+    /* ======================================================================
+       iOS 27 LIQUID GLASS GLOBAL DOKUNMA, DALGA & AÇILMA EFEKTLERİ
+       ====================================================================== */
+    .liquid-ripple-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 95;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .liquid-ripple-clip {
+      position: absolute;
+      overflow: hidden;
+      pointer-events: none;
+      will-change: opacity;
+    }
+    .liquid-ripple {
+      position: absolute;
+      border-radius: 50%;
+      transform: translate(-50%, -50%) scale(0.08);
+      pointer-events: none;
+      background: radial-gradient(
+        circle,
+        var(--liquid-ripple-core) 0%,
+        var(--liquid-ripple-tint) 38%,
+        rgba(255, 255, 255, 0.14) 68%,
+        transparent 100%
+      );
+      animation: liquidRippleExpand 0.62s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      will-change: transform, opacity;
+    }
+    .liquid-ring {
+      position: absolute;
+      border-radius: 50%;
+      transform: translate(-50%, -50%) scale(0.1);
+      border: 1.8px solid var(--liquid-ring-color);
+      box-shadow: 0 0 12px var(--liquid-ripple-tint), inset 0 0 8px rgba(255, 255, 255, 0.55);
+      pointer-events: none;
+      animation: liquidRingExpand 0.56s cubic-bezier(0.18, 0.94, 0.32, 1) forwards;
+      will-change: transform, opacity;
+    }
+    @keyframes liquidRippleExpand {
+      0% { transform: translate(-50%, -50%) scale(0.08); opacity: 0.92; }
+      55% { opacity: 0.52; }
+      100% { transform: translate(-50%, -50%) scale(1); opacity: 0; }
+    }
+    @keyframes liquidRingExpand {
+      0% { transform: translate(-50%, -50%) scale(0.08); opacity: 0.85; }
+      100% { transform: translate(-50%, -50%) scale(1.06); opacity: 0; }
+    }
+
+    .liquid-tap-bloom {
+      animation: liquidTapBloom 0.42s cubic-bezier(0.24, 1.56, 0.42, 1) !important;
+    }
+    @keyframes liquidTapBloom {
+      0% { transform: scale(0.935); filter: brightness(1.09); }
+      48% { transform: scale(1.032); filter: brightness(1.04); }
+      100% { transform: scale(1); filter: brightness(1); }
+    }
+
+    .liquid-enter {
+      animation: liquidOpenIn 0.42s cubic-bezier(0.20, 1.24, 0.36, 1) backwards;
+    }
+    @keyframes liquidOpenIn {
+      0% {
+        opacity: 0;
+        transform: translateY(11px) scale(0.91);
+        filter: blur(5px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+      }
+    }
+
+    /* Yılbaşı İlk Giriş 1.2 Saniyelik Kar Yağışı Katmanı */
+    .snow-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 90;
+      pointer-events: none;
+      overflow: hidden;
+      opacity: 1;
+      transition: opacity 0.25s ease;
+    }
+    .snow-overlay.fade-out { opacity: 0; }
+    .snowflake {
+      position: absolute;
+      top: -12px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.92);
+      box-shadow: 0 0 6px rgba(255, 255, 255, 0.85);
+      animation: snowFall 1.15s linear forwards;
+    }
+    @keyframes snowFall {
+      0% { transform: translateY(-10px) translateX(0); opacity: 1; }
+      100% { transform: translateY(900px) translateX(28px); opacity: 0.2; }
+    }
+
+    /* Oyun Kapak Gradyanları (Poster Yedekleri) */
+    .g-gta { background: linear-gradient(135deg, #EC4899, #8B5CF6, #0EA5E9); }
+    .g-rdr { background: linear-gradient(135deg, #DC2626, #991B1B, #450A0A); }
+    .g-elden { background: linear-gradient(135deg, #D97706, #78350F, #1C1917); }
+    .g-cp { background: linear-gradient(135deg, #FACC15, #06B6D4, #0F172A); }
+    .g-bg3 { background: linear-gradient(135deg, #7C2D12, #991B1B, #312E81); }
+    .g-forza { background: linear-gradient(135deg, #F97316, #EC4899, #6366F1); }
+    .g-hogwarts { background: linear-gradient(135deg, #312E81, #581C87, #B45309); }
+    .g-tlou { background: linear-gradient(135deg, #065F46, #1E293B, #0F172A); }
+    .g-spider { background: linear-gradient(135deg, #EF4444, #1D4ED8, #111827); }
+    .g-alan { background: linear-gradient(135deg, #1E3A8A, #0F172A, #0284C7); }
+    .g-star { background: linear-gradient(135deg, #3B82F6, #6366F1, #F59E0B); }
+    .g-fc { background: linear-gradient(135deg, #10B981, #047857, #064E3B); }
+    .g-zelda { background: linear-gradient(135deg, #059669, #10B981, #FBBF24); }
+    .g-mario { background: linear-gradient(135deg, #EF4444, #DC2626, #2563EB); }
+    .g-kart { background: linear-gradient(135deg, #3B82F6, #EF4444, #FACC15); }
+    .g-smash { background: linear-gradient(135deg, #F97316, #EF4444, #1E293B); }
+    .g-gow { background: linear-gradient(135deg, #0284C7, #1E3A8A, #0F172A); }
+    .g-astro { background: linear-gradient(135deg, #38BDF8, #6366F1, #EC4899); }
+    .g-halo { background: linear-gradient(135deg, #15803D, #0F766E, #1E293B); }
+    .g-pokemon { background: linear-gradient(135deg, #EF4444, #8B5CF6, #FACC15); }
+    .g-acnh { background: linear-gradient(135deg, #34D399, #2DD4BF, #FDE047); }
+    .g-metroid { background: linear-gradient(135deg, #0EA5E9, #F97316, #0F172A); }
+  </style>
+</head>
+<body>
+
+  <div class="app-frame" id="appFrame">
+    <!-- Platform Yazılı & Sembollü Yoğun Arka Plan Duvar Kağıdı -->
+    <div class="app-wallpaper" aria-hidden="true">
+      <svg xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <pattern id="gamingPlatformWallpaper" width="176" height="176" patternUnits="userSpaceOnUse" patternTransform="rotate(-24)">
+            <g transform="translate(8, 16)">
+              <polygon points="7,0 13,10 1,10" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+              <circle cx="21" cy="5" r="4.5" fill="none" stroke="currentColor" stroke-width="2" />
+              <path d="M29,1 L37,9 M37,1 L29,9" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+              <rect x="41" y="1" width="8.5" height="8.5" rx="1.3" fill="none" stroke="currentColor" stroke-width="2" />
+              <text x="1" y="23" font-family="Outfit, -apple-system, sans-serif" font-size="11.5" font-weight="900" letter-spacing="1.3" fill="currentColor">PSN</text>
+              <text x="31" y="23" font-family="Outfit, -apple-system, sans-serif" font-size="8.5" font-weight="900" letter-spacing="0.8" fill="currentColor">PS5</text>
+            </g>
+
+            <g transform="translate(94, 22)">
+              <circle cx="9" cy="8" r="8" fill="none" stroke="currentColor" stroke-width="2" />
+              <path d="M4.2,4 Q9,8.4 13.8,12.4 M13.8,4 Q9,8.4 4.2,12.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+              <text x="22" y="12.5" font-family="Outfit, -apple-system, sans-serif" font-size="12" font-weight="900" letter-spacing="1.1" fill="currentColor">XBOX</text>
+            </g>
+
+            <g transform="translate(10, 72)">
+              <circle cx="9" cy="9" r="8" fill="none" stroke="currentColor" stroke-width="2" />
+              <circle cx="11.8" cy="7.2" r="2.7" fill="none" stroke="currentColor" stroke-width="1.8" />
+              <circle cx="6.2" cy="11.8" r="2.3" fill="currentColor" />
+              <line x1="7.5" y1="10.8" x2="10" y2="8.8" stroke="currentColor" stroke-width="2" />
+              <text x="22" y="13" font-family="Outfit, -apple-system, sans-serif" font-size="11.5" font-weight="900" letter-spacing="1.2" fill="currentColor">STEAM</text>
+            </g>
+
+            <g transform="translate(88, 78)">
+              <path d="M2,1 L16,1 L16,12 L9,17 L2,12 Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" />
+              <text x="5.8" y="11" font-family="Outfit, -apple-system, sans-serif" font-size="8.8" font-weight="900" fill="currentColor">E</text>
+              <text x="21" y="12" font-family="Outfit, -apple-system, sans-serif" font-size="9.5" font-weight="900" letter-spacing="0.9" fill="currentColor">EPIC GAMES</text>
+            </g>
+
+            <g transform="translate(10, 128)">
+              <rect x="1" y="1" width="18" height="14" rx="4.5" fill="none" stroke="currentColor" stroke-width="2" />
+              <line x1="10" y1="1" x2="10" y2="15" stroke="currentColor" stroke-width="1.8" />
+              <circle cx="5.5" cy="5.8" r="1.8" fill="currentColor" />
+              <circle cx="14.5" cy="10.2" r="1.8" fill="currentColor" />
+              <text x="23" y="12" font-family="Outfit, -apple-system, sans-serif" font-size="9.8" font-weight="900" letter-spacing="0.9" fill="currentColor">NINTENDO</text>
+            </g>
+
+            <g transform="translate(96, 130)">
+              <path d="M4,5 C2,5 1,7 1,10 C1,13 3,14 5,13 L7,11 L15,11 L17,13 C19,14 21,13 21,10 C21,7 20,5 18,5 Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" />
+              <circle cx="6" cy="8.2" r="1.2" fill="currentColor" />
+              <circle cx="15.8" cy="7.5" r="1.1" fill="currentColor" />
+              <circle cx="17.6" cy="9.4" r="1.1" fill="currentColor" />
+              <text x="24" y="12" font-family="Outfit, -apple-system, sans-serif" font-size="8.2" font-weight="900" letter-spacing="0.7" fill="currentColor">PLAYSTATION</text>
+            </g>
+
+            <g transform="translate(68, 44)">
+              <path d="M4,0 L4,8 M0,4 L8,4" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            </g>
+            <g transform="translate(152, 54)">
+              <circle cx="4" cy="4" r="3.4" fill="none" stroke="currentColor" stroke-width="1.7" />
+              <circle cx="4" cy="4" r="1.1" fill="currentColor" />
+            </g>
+            <g transform="translate(68, 108)">
+              <polygon points="4,0 8,7 0,7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" />
+            </g>
+            <g transform="translate(154, 108)">
+              <path d="M1,1 L7,7 M7,1 L1,7" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" />
+            </g>
+            <g transform="translate(76, 158)">
+              <text x="0" y="7" font-family="Outfit, -apple-system, sans-serif" font-size="7.5" font-weight="900" letter-spacing="0.8" fill="currentColor">PC · eSHOP</text>
+            </g>
+            <g transform="translate(16, 52)">
+              <rect x="0" y="0" width="6.5" height="6.5" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.7" />
+            </g>
+            <g transform="translate(132, 160)">
+              <text x="0" y="7" font-family="Outfit, -apple-system, sans-serif" font-size="7.5" font-weight="900" letter-spacing="0.9" fill="currentColor">EA · UBI</text>
+            </g>
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#gamingPlatformWallpaper)" />
+      </svg>
+    </div>
+
+    <!-- Kaydırılabilir İçerik -->
+    <main class="scroll-area" id="scrollArea">
+      <header class="ios-header is-compact" id="iosHeader">
+        <div class="header-top">
+          <div class="header-title-wrap">
+            <h1 class="header-title" id="headerTitle">Oyun Gündemi</h1>
+            <p class="header-subtitle" id="headerSubtitle">Haberler · Çıkış Tarihleri · Fuarlar · Sırlar</p>
+          </div>
+          <button type="button" class="theme-pill" id="themeToggleBtn" aria-label="Tema Değiştir">
+            <span id="themeIcon"></span>
+            <span id="themeLabel">Oto</span>
+          </button>
+        </div>
+
+        <!-- Tek Dünya Sekmesi Platform Seçici -->
+        <div class="world-platform-switcher" id="worldPlatformSwitcher"></div>
+
+        <!-- Güncel Kur Şeridi (Dünya Sekmesi) -->
+        <div class="rates-strip" id="ratesStrip"></div>
+
+        <!-- Arama Çubuğu -->
+        <div class="search-wrap" id="searchWrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+            <circle cx="11" cy="11" r="7" />
+            <path d="m20 20-3.5-3.5" />
+          </svg>
+          <input type="text" class="search-input" id="searchInput" placeholder="Oyun ara..." autocomplete="off" />
+        </div>
+
+        <!-- Platform Filtreleri & Sıralama -->
+        <div class="controls-row" id="controlsRow">
+          <div class="chips-scroll" id="platformChips"></div>
+          <div class="sort-segmented" id="sortSegmented" role="tablist" aria-label="Sıralama"></div>
+        </div>
+      </header>
+
+      <section class="content-area">
+        <div class="section-meta-bar" id="sectionMetaBar">
+          <span class="meta-count" id="metaCount"></span>
+          <button type="button" class="meta-action-btn" id="metaActionBtn" style="display:none;"></button>
+        </div>
+
+        <div id="cardsList"></div>
+
+        <div class="empty-state" id="emptyState">
+          <div class="empty-emoji" id="emptyEmoji">🎮</div>
+          <h2 class="empty-title" id="emptyTitle">Sonuç bulunamadı</h2>
+          <p class="empty-desc" id="emptyDesc">Arama kelimesini veya filtreleri değiştirip tekrar deneyebilirsin.</p>
+        </div>
+      </section>
+    </main>
+
+    <!-- Süzülen 4 Sekmeli iOS 27 Şeffaf Liquid Glass Alt Menü -->
+    <nav class="floating-nav" id="floatingNav" aria-label="Ana Menü">
+      <div class="nav-liquid-indicator" id="navLiquidIndicator" aria-hidden="true"></div>
+
+      <button type="button" class="nav-btn active" data-tab="hub">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2" />
+          <path d="M18 14h-8" />
+          <path d="M15 18h-5" />
+          <path d="M10 6h8v4h-8V6Z" />
+        </svg>
+        <span>Gündem</span>
+      </button>
+
+      <button type="button" class="nav-btn" data-tab="discover">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="7" height="7" rx="2" />
+          <rect x="14" y="3" width="7" height="7" rx="2" />
+          <rect x="3" y="14" width="7" height="7" rx="2" />
+          <rect x="14" y="14" width="7" height="7" rx="2" />
+        </svg>
+        <span>Keşfet</span>
+      </button>
+
+      <button type="button" class="nav-btn" data-tab="world" id="navWorldBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10" />
+          <path d="M2 12h20" />
+          <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+        </svg>
+        <span>Dünya</span>
+      </button>
+
+      <button type="button" class="nav-btn" data-tab="favorites">
+        <span class="fav-badge" id="favBadge">0</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+        </svg>
+        <span>Favoriler</span>
+      </button>
+    </nav>
+
+    <!-- iOS Bottom Sheet -->
+    <div class="sheet-overlay" id="sheetOverlay" role="dialog" aria-modal="true">
+      <div class="sheet-backdrop" id="sheetBackdrop"></div>
+      <div class="sheet-panel">
+        <div class="sheet-grabber"></div>
+        <div class="sheet-content" id="sheetContent"></div>
+      </div>
+    </div>
+
+    <!-- Kısa iOS Toast -->
+    <div class="toast" id="toast" role="status"></div>
+
+    <!-- iOS Üst Fiyat Düşüşü Bildirim Banner'ı -->
+    <div class="ios-notif-banner" id="iosNotifBanner" role="alert">
+      <div class="ios-notif-icon">🔔</div>
+      <div class="ios-notif-body">
+        <div class="ios-notif-top">
+          <span>OyunFiyat · Fiyat Alarmı</span>
+          <span>Şimdi</span>
+        </div>
+        <div class="ios-notif-title" id="iosNotifTitle">Fiyat Düştü!</div>
+        <div class="ios-notif-msg" id="iosNotifMsg">Takip ettiğiniz oyun hedef fiyatın altına indi.</div>
+      </div>
+    </div>
+
+    <!-- iOS 27 Liquid Glass Global Dokunma & Açılma Dalga Katmanı -->
+    <div class="liquid-ripple-layer" id="liquidRippleLayer" aria-hidden="true"></div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ======================================================================
+         1. SABİT KURLAR (29 Aralık 2026) & PLATFORM / BÖLGE TANIMLARI
+         ====================================================================== */
+      const RATES_TO_TRY = {
+        TRY: 1,
+        USD: 51.68,
+        EUR: 55.21,
+        GBP: 65.98,
+        BRL: 9.10,
+        UAH: 1.15,
+        EGP: 0.96,
+        INR: 0.55,
+        JPY: 0.318,
+        NGN: 0.037,
+        ARS: 0.0317,
+        IDR: 0.0028,
+      };
+
+      const CURRENCY_META = {
+        TRY: { sym: '₺', dec: 0 },
+        USD: { sym: '$', dec: 2 },
+        EUR: { sym: '€', dec: 2 },
+        GBP: { sym: '£', dec: 2 },
+        BRL: { sym: 'R$ ', dec: 2 },
+        UAH: { sym: '₴', dec: 0 },
+        EGP: { sym: 'EGP ', dec: 0 },
+        INR: { sym: '₹', dec: 0 },
+        JPY: { sym: '¥', dec: 0 },
+        NGN: { sym: '₦', dec: 0 },
+        ARS: { sym: 'ARS ', dec: 0 },
+        IDR: { sym: 'Rp ', dec: 0 },
+      };
+
+      const DISCOVER_PLATFORMS = [
+        { id: 'all', label: 'Tümü' },
+        { id: 'ps', label: 'PlayStation' },
+        { id: 'xbox', label: 'Xbox' },
+        { id: 'steam', label: 'Steam' },
+        { id: 'epic', label: 'Epic' },
+      ];
+
+      const WORLD_PLATFORMS = {
+        playstation: {
+          id: 'playstation',
+          label: 'PlayStation',
+          shortLabel: 'PS Store',
+          icon: '🎮',
+          accentClass: 'active-ps',
+          btnClass: 'ps',
+          badgeClass: 'ps-b',
+          rates: ['USD', 'EUR', 'GBP', 'BRL', 'UAH', 'INR', 'IDR', 'JPY'],
+          regions: [
+            { code: 'TR', name: 'Türkiye', flag: '🇹🇷', cur: 'TRY', locale: 'tr-tr' },
+            { code: 'UA', name: 'Ukrayna', flag: '🇺🇦', cur: 'UAH', locale: 'uk-ua' },
+            { code: 'IN', name: 'Hindistan', flag: '🇮🇳', cur: 'INR', locale: 'en-in' },
+            { code: 'ID', name: 'Endonezya', flag: '🇮🇩', cur: 'IDR', locale: 'en-id' },
+            { code: 'BR', name: 'Brezilya', flag: '🇧🇷', cur: 'BRL', locale: 'pt-br' },
+            { code: 'US', name: 'ABD', flag: '🇺🇸', cur: 'USD', locale: 'en-us' },
+            { code: 'GB', name: 'İngiltere', flag: '🇬🇧', cur: 'GBP', locale: 'en-gb' },
+            { code: 'JP', name: 'Japonya', flag: '🇯🇵', cur: 'JPY', locale: 'ja-jp' },
+          ],
+        },
+        xbox: {
+          id: 'xbox',
+          label: 'Xbox',
+          shortLabel: 'Xbox Store',
+          icon: '🟢',
+          accentClass: 'active-xbox',
+          btnClass: 'xbox',
+          badgeClass: '',
+          rates: ['USD', 'GBP', 'BRL', 'EGP', 'INR', 'ARS', 'NGN', 'JPY'],
+          regions: [
+            { code: 'TR', name: 'Türkiye', flag: '🇹🇷', cur: 'TRY', locale: 'tr-tr' },
+            { code: 'EG', name: 'Mısır', flag: '🇪🇬', cur: 'EGP', locale: 'en-eg' },
+            { code: 'AR', name: 'Arjantin', flag: '🇦🇷', cur: 'ARS', locale: 'es-ar' },
+            { code: 'NG', name: 'Nijerya', flag: '🇳🇬', cur: 'NGN', locale: 'en-ng' },
+            { code: 'IN', name: 'Hindistan', flag: '🇮🇳', cur: 'INR', locale: 'en-in' },
+            { code: 'BR', name: 'Brezilya', flag: '🇧🇷', cur: 'BRL', locale: 'pt-br' },
+            { code: 'US', name: 'ABD', flag: '🇺🇸', cur: 'USD', locale: 'en-us' },
+            { code: 'GB', name: 'İngiltere', flag: '🇬🇧', cur: 'GBP', locale: 'en-gb' },
+          ],
+        },
+        nintendo: {
+          id: 'nintendo',
+          label: 'Nintendo',
+          shortLabel: 'eShop',
+          icon: '🍄',
+          accentClass: 'active-nin',
+          btnClass: 'nin',
+          badgeClass: 'nin-b',
+          rates: ['USD', 'EUR', 'GBP', 'BRL', 'JPY', 'ARS'],
+          regions: [
+            { code: 'TR', name: 'Türkiye', flag: '🇹🇷', cur: 'TRY', locale: 'tr' },
+            { code: 'JP', name: 'Japonya', flag: '🇯🇵', cur: 'JPY', locale: 'ja-jp' },
+            { code: 'BR', name: 'Brezilya', flag: '🇧🇷', cur: 'BRL', locale: 'pt-br' },
+            { code: 'AR', name: 'Arjantin', flag: '🇦🇷', cur: 'ARS', locale: 'es-ar' },
+            { code: 'US', name: 'ABD', flag: '🇺🇸', cur: 'USD', locale: 'en-us' },
+            { code: 'EU', name: 'Avrupa', flag: '🇪🇺', cur: 'EUR', locale: 'en-gb' },
+            { code: 'GB', name: 'İngiltere', flag: '🇬🇧', cur: 'GBP', locale: 'en-gb' },
+            { code: 'HK', name: 'Hong Kong', flag: '🇭🇰', cur: 'USD', locale: 'en-hk' },
+          ],
+        },
+      };
+
+      /* ======================================================================
+         2. OYUN KATALOĞU (Keşfet + Dünya: PS / Xbox / Nintendo) & GÜNDEM VERİSİ
+         ====================================================================== */
+      function steamPoster(appId) {
+        return `https://shared.cloudflare.steamstatic.com/store_item_assets/steam/apps/${appId}/library_600x900.jpg`;
+      }
+
+      const DISCOVER_GAMES = [
+        {
+          id: 'gta6',
+          title: 'GTA VI',
+          genre: 'Açık Dünya · Aksiyon',
+          emoji: '🌴',
+          grad: 'g-gta',
+          wiki: 'Grand Theft Auto VI',
+          score: 98,
+          isUpcoming: true,
+          evalNote: 'Ön sipariş takip modunda. Fiyat alarmı kurarak resmi mağaza listelemelerinden ilk sen haberdar olabilirsin.',
+          offers: [
+            { plat: 'ps', name: 'PlayStation Store', priceTry: 2999, oldTry: 2999, url: 'https://store.playstation.com/tr-tr/search/Grand%20Theft%20Auto%20VI' },
+            { plat: 'xbox', name: 'Xbox Store', priceTry: 2999, oldTry: 2999, url: 'https://www.xbox.com/tr-tr/search?q=Grand%20Theft%20Auto%20VI' },
+          ],
+        },
+        {
+          id: 'rdr2',
+          title: 'Red Dead Redemption 2',
+          genre: 'Vahşi Batı · Macera',
+          emoji: '🤠',
+          grad: 'g-rdr',
+          poster: steamPoster(1174180),
+          wiki: 'Red Dead Redemption 2',
+          score: 97,
+          evalNote: 'Tarihi dip seviyesine çok yakın! Steam ve Epic dönemlik indirimlerinde fiyat/performans zirvesinde.',
+          offers: [
+            { plat: 'steam', name: 'Steam (MENA-USD)', usd: 14.99, priceTry: Math.round(14.99 * 51.68), oldTry: Math.round(59.99 * 51.68), url: 'https://store.steampowered.com/app/1174180/Red_Dead_Redemption_2/' },
+            { plat: 'epic', name: 'Epic Games', priceTry: 575, oldTry: 2299, url: 'https://store.epicgames.com/tr/p/red-dead-redemption-2' },
+            { plat: 'ps', name: 'PlayStation Store', priceTry: 699, oldTry: 2099, url: 'https://store.playstation.com/tr-tr/search/Red%20Dead%20Redemption%202' },
+            { plat: 'xbox', name: 'Xbox Store', priceTry: 649, oldTry: 1999, url: 'https://www.xbox.com/tr-tr/search?q=Red%20Dead%20Redemption%202' },
+          ],
+        },
+        {
+          id: 'elden',
+          title: 'Elden Ring',
+          genre: 'Aksiyon RPG · Souls',
+          emoji: '💍',
+          grad: 'g-elden',
+          poster: steamPoster(1245620),
+          wiki: 'Elden Ring',
+          score: 96,
+          evalNote: 'Yılın oyunu klasiği için iyi indirim fırsatı. Dünya mağazalarında ekstra avantaj yakalamak mümkün.',
+          offers: [
+            { plat: 'ps', name: 'PlayStation Store', priceTry: 1499, oldTry: 2299, url: 'https://store.playstation.com/tr-tr/search/Elden%20Ring' },
+            { plat: 'xbox', name: 'Xbox Store', priceTry: 1399, oldTry: 2149, url: 'https://www.xbox.com/tr-tr/search?q=Elden%20Ring' },
+            { plat: 'steam', name: 'Steam (MENA-USD)', usd: 38.99, priceTry: Math.round(38.99 * 51.68), oldTry: Math.round(59.99 * 51.68), url: 'https://store.steampowered.com/app/1245620/ELDEN_RING/' },
+          ],
+        },
+        {
+          id: 'cyberpunk',
+          title: 'Cyberpunk 2077',
+          genre: 'Açık Dünya · RPG',
+          emoji: '🦾',
+          grad: 'g-cp',
+          poster: steamPoster(1091500),
+          wiki: 'Cyberpunk 2077',
+          score: 94,
+          evalNote: '2.0 güncellemesi sonrası kusursuzlaşan yapımda %70 indirim yakalanmış durumda; kaçırılmayacak seviye.',
+          offers: [
+            { plat: 'steam', name: 'Steam (MENA-USD)', usd: 17.99, priceTry: Math.round(17.99 * 51.68), oldTry: Math.round(59.99 * 51.68), url: 'https://store.steampowered.com/app/1091500/Cyberpunk_2077/' },
+            { plat: 'epic', name: 'Epic Games', priceTry: 499, oldTry: 1699, url: 'https://store.epicgames.com/tr/p/cyberpunk-2077' },
+            { plat: 'ps', name: 'PlayStation Store', priceTry: 899, oldTry: 2499, url: 'https://store.playstation.com/tr-tr/search/Cyberpunk%202077' },
+            { plat: 'xbox', name: 'Xbox Store', priceTry: 829, oldTry: 2399, url: 'https://www.xbox.com/tr-tr/search?q=Cyberpunk%202077' },
+          ],
+        },
+        {
+          id: 'bg3',
+          title: "Baldur's Gate 3",
+          genre: 'Taktik RPG · D&D',
+          emoji: '🎲',
+          grad: 'g-bg3',
+          poster: steamPoster(1086940),
+          wiki: "Baldur's Gate 3",
+          score: 96,
+          evalNote: 'Nadir indirime giren dev yapım. %35 indirim döneminde bile 100+ saatlik içeriğiyle üst düzey değer sunuyor.',
+          offers: [
+            { plat: 'steam', name: 'Steam (MENA-USD)', usd: 38.99, priceTry: Math.round(38.99 * 51.68), oldTry: Math.round(59.99 * 51.68), url: 'https://store.steampowered.com/app/1086940/Baldurs_Gate_3/' },
+            { plat: 'ps', name: 'PlayStation Store', priceTry: 1799, oldTry: 2499, url: 'https://store.playstation.com/tr-tr/search/Baldurs%20Gate%203' },
+            { plat: 'xbox', name: 'Xbox Store', priceTry: 1699, oldTry: 2399, url: 'https://www.xbox.com/tr-tr/search?q=Baldurs%20Gate%203' },
+          ],
+        },
+        {
+          id: 'forza5',
+          title: 'Forza Horizon 5',
+          genre: 'Yarış · Açık Dünya',
+          emoji: '🏎️',
+          grad: 'g-forza',
+          poster: steamPoster(1551360),
+          wiki: 'Forza Horizon 5',
+          score: 92,
+          evalNote: 'Yıl sonu kampanyasında %60 indirimde. Xbox Dünya tarafında Mısır ve Arjantin oldukça avantajlı.',
+          offers: [
+            { plat: 'xbox', name: 'Xbox Store', priceTry: 699, oldTry: 1749, url: 'https://www.xbox.com/tr-tr/search?q=Forza%20Horizon%205' },
+            { plat: 'steam', name: 'Steam (MENA-USD)', usd: 23.99, priceTry: Math.round(23.99 * 51.68), oldTry: Math.round(59.99 * 51.68), url: 'https://store.steampowered.com/app/1551360/Forza_Horizon_5/' },
+            { plat: 'ps', name: 'PlayStation Store', priceTry: 1199, oldTry: 2199, url: 'https://store.playstation.com/tr-tr/search/Forza%20Horizon%205' },
+          ],
+        },
+        {
+          id: 'hogwarts',
+          title: 'Hogwarts Legacy',
+          genre: 'Büyü · Aksiyon RPG',
+          emoji: '🪄',
+          grad: 'g-hogwarts',
+          poster: steamPoster(990080),
+          wiki: 'Hogwarts Legacy',
+          score: 86,
+          evalNote: 'İnanılmaz fırsat! %90 indirimle tüm zamanların en düşük fiyatına gerilemiş durumda.',
+          offers: [
+            { plat: 'steam', name: 'Steam (MENA-USD)', usd: 5.99, priceTry: Math.round(5.99 * 51.68), oldTry: Math.round(59.99 * 51.68), url: 'https://store.steampowered.com/app/990080/Hogwarts_Legacy/' },
+            { plat: 'epic', name: 'Epic Games', priceTry: 319, oldTry: 2099, url: 'https://store.epicgames.com/tr/p/hogwarts-legacy' },
+            { plat: 'ps', name: 'PlayStation Store', priceTry: 549, oldTry: 2499, url: 'https://store.playstation.com/tr-tr/search/Hogwarts%20Legacy' },
+            { plat: 'xbox', name: 'Xbox Store', priceTry: 499, oldTry: 2299, url: 'https://www.xbox.com/tr-tr/search?q=Hogwarts%20Legacy' },
+          ],
+        },
+        {
+          id: 'tlou2',
+          title: 'The Last of Us Part II',
+          genre: 'Hikaye · Hayatta Kalma',
+          emoji: '🌿',
+          grad: 'g-tlou',
+          poster: steamPoster(2531310),
+          wiki: 'The Last of Us Part II',
+          score: 93,
+          evalNote: 'Remastered sürümü PC ve PS5 tarafında %33 indirimle oldukça makul seviyede.',
+          offers: [
+            { plat: 'ps', name: 'PlayStation Store', priceTry: 1299, oldTry: 1949, url: 'https://store.playstation.com/tr-tr/search/The%20Last%20of%20Us%20Part%20II' },
+            { plat: 'steam', name: 'Steam (MENA-USD)', usd: 33.49, priceTry: Math.round(33.49 * 51.68), oldTry: Math.round(49.99 * 51.68), url: 'https://store.steampowered.com/app/2531310/The_Last_of_Us_Part_II_Remastered/' },
+            { plat: 'epic', name: 'Epic Games', priceTry: 1649, oldTry: 2499, url: 'https://store.epicgames.com/tr/browse?q=Last%20of%20Us' },
+          ],
+        },
+        {
+          id: 'spider2',
+          title: "Marvel's Spider-Man 2",
+          genre: 'Süper Kahraman · Aksiyon',
+          emoji: '🕷️',
+          grad: 'g-spider',
+          poster: steamPoster(2651280),
+          wiki: "Spider-Man 2 (video game)",
+          score: 90,
+          evalNote: 'Kış indirimleriyle PS5 ve PC tarafında ilk kez bu banda indi. Aksiyon severler için güçlü fırsat.',
+          offers: [
+            { plat: 'ps', name: 'PlayStation Store', priceTry: 1499, oldTry: 2499, url: 'https://store.playstation.com/tr-tr/search/Spider-Man%202' },
+            { plat: 'steam', name: 'Steam (MENA-USD)', usd: 29.99, priceTry: Math.round(29.99 * 51.68), oldTry: Math.round(39.99 * 51.68), url: 'https://store.steampowered.com/app/2651280/Marvels_SpiderMan_2/' },
+            { plat: 'epic', name: 'Epic Games', priceTry: 1599, oldTry: 2299, url: 'https://store.epicgames.com/tr/browse?q=Spider-Man%202' },
+          ],
+        },
+        {
+          id: 'alan2',
+          title: 'Alan Wake 2',
+          genre: 'Psikolojik Korku · Hikaye',
+          emoji: '🔦',
+          grad: 'g-alan',
+          wiki: 'Alan Wake 2',
+          score: 89,
+          evalNote: 'Epic Games Store üzerinde dönemlik %50 indirimlerle PC oyuncularına en iyi fiyatı sunuyor.',
+          offers: [
+            { plat: 'epic', name: 'Epic Games', priceTry: 649, oldTry: 1299, url: 'https://store.epicgames.com/tr/p/alan-wake-2' },
+            { plat: 'xbox', name: 'Xbox Store', priceTry: 949, oldTry: 1899, url: 'https://www.xbox.com/tr-tr/search?q=Alan%20Wake%202' },
+            { plat: 'ps', name: 'PlayStation Store', priceTry: 1099, oldTry: 2199, url: 'https://store.playstation.com/tr-tr/search/Alan%20Wake%202' },
+          ],
+        },
+        {
+          id: 'starfield',
+          title: 'Starfield',
+          genre: 'Uzay · Aksiyon RPG',
+          emoji: '🚀',
+          grad: 'g-star',
+          poster: steamPoster(1716740),
+          wiki: 'Starfield (video game)',
+          score: 83,
+          evalNote: 'Yeni genişleme paketleri ve %50 indirimle keşfe çıkmak isteyenler için dengeli fiyat.',
+          offers: [
+            { plat: 'xbox', name: 'Xbox Store', priceTry: 999, oldTry: 1999, url: 'https://www.xbox.com/tr-tr/search?q=Starfield' },
+            { plat: 'steam', name: 'Steam (MENA-USD)', usd: 24.99, priceTry: Math.round(24.99 * 51.68), oldTry: Math.round(49.99 * 51.68), url: 'https://store.steampowered.com/app/1716740/Starfield/' },
+          ],
+        },
+        {
+          id: 'fc26',
+          title: 'EA SPORTS FC 26',
+          genre: 'Spor · Futbol',
+          emoji: '⚽',
+          grad: 'g-fc',
+          wiki: 'EA Sports FC 26',
+          score: 81,
+          evalNote: 'Sezon ortası kampanyasıyla tüm konsollarda %50 civarı indirim görülüyor; Xbox Mısır/Arjantin çok uygun.',
+          offers: [
+            { plat: 'xbox', name: 'Xbox Store', priceTry: 1399, oldTry: 2799, url: 'https://www.xbox.com/tr-tr/search?q=EA%20SPORTS%20FC%2026' },
+            { plat: 'ps', name: 'PlayStation Store', priceTry: 1499, oldTry: 2899, url: 'https://store.playstation.com/tr-tr/search/EA%20SPORTS%20FC%2026' },
+            { plat: 'steam', name: 'Steam (MENA-USD)', usd: 34.99, priceTry: Math.round(34.99 * 51.68), oldTry: Math.round(69.99 * 51.68), url: 'https://store.steampowered.com/search/?term=EA+SPORTS+FC+26' },
+            { plat: 'epic', name: 'Epic Games', priceTry: 1499, oldTry: 2799, url: 'https://store.epicgames.com/tr/browse?q=FC%2026' },
+          ],
+        },
+      ];
+
+      /* Her platformda 12 oyunluk 4x3 Dünya Mağaza Fiyatları veri seti */
+      const WORLD_GAMES = {
+        playstation: [
+          { id: 'rdr2', title: 'Red Dead Redemption 2', emoji: '🤠', grad: 'g-rdr', poster: steamPoster(1174180), wiki: 'Red Dead Redemption 2', prices: { TR: 699, UA: 479, IN: 1199, ID: 215000, BR: 74.9, US: 19.99, GB: 14.99, JP: 2290 } },
+          { id: 'elden', title: 'Elden Ring', emoji: '💍', grad: 'g-elden', poster: steamPoster(1245620), wiki: 'Elden Ring', prices: { TR: 1499, UA: 1149, IN: 2499, ID: 429000, BR: 169.9, US: 38.99, GB: 32.99, JP: 5480 } },
+          { id: 'cyberpunk', title: 'Cyberpunk 2077', emoji: '🦾', grad: 'g-cp', poster: steamPoster(1091500), wiki: 'Cyberpunk 2077', prices: { TR: 899, UA: 629, IN: 1399, ID: 245000, BR: 89.9, US: 24.99, GB: 19.99, JP: 2970 } },
+          { id: 'bg3', title: "Baldur's Gate 3", emoji: '🎲', grad: 'g-bg3', poster: steamPoster(1086940), wiki: "Baldur's Gate 3", prices: { TR: 1799, UA: 1399, IN: 2999, ID: 549000, BR: 199.9, US: 45.49, GB: 37.99, JP: 6160 } },
+          { id: 'hogwarts', title: 'Hogwarts Legacy', emoji: '🪄', grad: 'g-hogwarts', poster: steamPoster(990080), wiki: 'Hogwarts Legacy', prices: { TR: 549, UA: 419, IN: 899, ID: 169000, BR: 59.9, US: 14.99, GB: 12.99, JP: 1980 } },
+          { id: 'tlou2', title: 'The Last of Us Part II', emoji: '🌿', grad: 'g-tlou', poster: steamPoster(2531310), wiki: 'The Last of Us Part II', prices: { TR: 1299, UA: 949, IN: 2199, ID: 399000, BR: 149.9, US: 34.99, GB: 29.99, JP: 4180 } },
+          { id: 'spider2', title: "Marvel's Spider-Man 2", emoji: '🕷️', grad: 'g-spider', poster: steamPoster(2651280), wiki: 'Spider-Man 2 (video game)', prices: { TR: 1499, UA: 1199, IN: 2499, ID: 459000, BR: 164.9, US: 39.99, GB: 34.99, JP: 4950 } },
+          { id: 'alan2', title: 'Alan Wake 2', emoji: '🔦', grad: 'g-alan', wiki: 'Alan Wake 2', prices: { TR: 1099, UA: 829, IN: 1799, ID: 329000, BR: 119.9, US: 29.99, GB: 24.99, JP: 3850 } },
+          { id: 'fc26', title: 'EA SPORTS FC 26', emoji: '⚽', grad: 'g-fc', wiki: 'EA Sports FC 26', prices: { TR: 1499, UA: 1099, IN: 2199, ID: 419000, BR: 149.9, US: 34.99, GB: 29.99, JP: 4400 } },
+          { id: 'forza5', title: 'Forza Horizon 5', emoji: '🏎️', grad: 'g-forza', poster: steamPoster(1551360), wiki: 'Forza Horizon 5', prices: { TR: 1199, UA: 899, IN: 1899, ID: 349000, BR: 129.9, US: 29.99, GB: 24.99, JP: 3960 } },
+          { id: 'gow', title: 'God of War Ragnarök', emoji: '🪓', grad: 'g-gow', wiki: 'God of War Ragnarök', prices: { TR: 1399, UA: 1049, IN: 2299, ID: 429000, BR: 159.9, US: 34.99, GB: 29.99, JP: 4620 } },
+          { id: 'astro', title: 'Astro Bot', emoji: '🤖', grad: 'g-astro', wiki: 'Astro Bot', prices: { TR: 1599, UA: 1299, IN: 2699, ID: 519000, BR: 179.9, US: 39.99, GB: 34.99, JP: 5170 } },
+        ],
+        xbox: [
+          { id: 'rdr2', title: 'Red Dead Redemption 2', emoji: '🤠', grad: 'g-rdr', poster: steamPoster(1174180), wiki: 'Red Dead Redemption 2', prices: { TR: 649, EG: 399, AR: 13900, NG: 11500, IN: 1099, BR: 69.9, US: 19.99, GB: 14.99 } },
+          { id: 'elden', title: 'Elden Ring', emoji: '💍', grad: 'g-elden', poster: steamPoster(1245620), wiki: 'Elden Ring', prices: { TR: 1399, EG: 849, AR: 28900, NG: 22900, IN: 2299, BR: 149.9, US: 38.99, GB: 31.99 } },
+          { id: 'cyberpunk', title: 'Cyberpunk 2077', emoji: '🦾', grad: 'g-cp', poster: steamPoster(1091500), wiki: 'Cyberpunk 2077', prices: { TR: 829, EG: 520, AR: 16500, NG: 14500, IN: 1299, BR: 79.9, US: 17.99, GB: 16.99 } },
+          { id: 'bg3', title: "Baldur's Gate 3", emoji: '🎲', grad: 'g-bg3', poster: steamPoster(1086940), wiki: "Baldur's Gate 3", prices: { TR: 1699, EG: 1190, AR: 36500, NG: 31900, IN: 2899, BR: 189.9, US: 45.49, GB: 36.99 } },
+          { id: 'forza5', title: 'Forza Horizon 5', emoji: '🏎️', grad: 'g-forza', poster: steamPoster(1551360), wiki: 'Forza Horizon 5', prices: { TR: 699, EG: 499, AR: 15900, NG: 13900, IN: 1399, BR: 84.9, US: 23.99, GB: 19.99 } },
+          { id: 'hogwarts', title: 'Hogwarts Legacy', emoji: '🪄', grad: 'g-hogwarts', poster: steamPoster(990080), wiki: 'Hogwarts Legacy', prices: { TR: 499, EG: 320, AR: 10900, NG: 8900, IN: 849, BR: 49.9, US: 12.99, GB: 10.99 } },
+          { id: 'alan2', title: 'Alan Wake 2', emoji: '🔦', grad: 'g-alan', wiki: 'Alan Wake 2', prices: { TR: 949, EG: 620, AR: 19900, NG: 16900, IN: 1699, BR: 109.9, US: 29.99, GB: 23.99 } },
+          { id: 'starfield', title: 'Starfield', emoji: '🚀', grad: 'g-star', poster: steamPoster(1716740), wiki: 'Starfield (video game)', prices: { TR: 999, EG: 650, AR: 21500, NG: 18500, IN: 1749, BR: 119.9, US: 24.99, GB: 21.99 } },
+          { id: 'fc26', title: 'EA SPORTS FC 26', emoji: '⚽', grad: 'g-fc', wiki: 'EA Sports FC 26', prices: { TR: 1399, EG: 899, AR: 27900, NG: 24900, IN: 2199, BR: 139.9, US: 34.99, GB: 29.99 } },
+          { id: 'halo', title: 'Halo Infinite (Camp.)', emoji: '🛡️', grad: 'g-halo', wiki: 'Halo Infinite', prices: { TR: 699, EG: 450, AR: 14500, NG: 11900, IN: 1199, BR: 74.9, US: 19.99, GB: 15.99 } },
+          { id: 'gta6', title: 'GTA VI (Takip)', emoji: '🌴', grad: 'g-gta', wiki: 'Grand Theft Auto VI', prices: { TR: 2999, EG: 2499, AR: 69900, NG: 64900, IN: 4999, BR: 299.9, US: 69.99, GB: 59.99 } },
+          { id: 'gow', title: 'Diablo IV: VoH', emoji: '🔥', grad: 'g-rdr', wiki: 'Diablo IV', prices: { TR: 1099, EG: 740, AR: 22900, NG: 19900, IN: 1899, BR: 114.9, US: 29.99, GB: 24.99 } },
+        ],
+        nintendo: [
+          { id: 'zelda', title: 'Zelda: Tears of the Kingdom', emoji: '🗡️', grad: 'g-zelda', wiki: 'The Legend of Zelda: Tears of the Kingdom', prices: { TR: 2499, JP: 5900, BR: 229.9, AR: 52900, US: 59.99, EU: 54.99, GB: 49.99, HK: 49.99 } },
+          { id: 'mario', title: 'Super Mario Odyssey', emoji: '🍄', grad: 'g-mario', wiki: 'Super Mario Odyssey', prices: { TR: 2199, JP: 4980, BR: 199.9, AR: 44900, US: 49.99, EU: 44.99, GB: 39.99, HK: 42.99 } },
+          { id: 'kart', title: 'Mario Kart 8 Deluxe', emoji: '🏁', grad: 'g-kart', wiki: 'Mario Kart 8', prices: { TR: 2099, JP: 4850, BR: 189.9, AR: 43900, US: 49.99, EU: 44.99, GB: 39.99, HK: 41.99 } },
+          { id: 'smash', title: 'Super Smash Bros. Ult.', emoji: '💥', grad: 'g-smash', wiki: 'Super Smash Bros. Ultimate', prices: { TR: 2299, JP: 5400, BR: 219.9, AR: 49500, US: 54.99, EU: 49.99, GB: 44.99, HK: 45.99 } },
+          { id: 'hogwarts', title: 'Hogwarts Legacy', emoji: '🪄', grad: 'g-hogwarts', poster: steamPoster(990080), wiki: 'Hogwarts Legacy', prices: { TR: 699, JP: 2100, BR: 64.9, AR: 14500, US: 17.99, EU: 15.99, GB: 14.99, HK: 16.99 } },
+          { id: 'fc26', title: 'EA SPORTS FC 26', emoji: '⚽', grad: 'g-fc', wiki: 'EA Sports FC 26', prices: { TR: 1499, JP: 3980, BR: 129.9, AR: 29900, US: 29.99, EU: 27.99, GB: 24.99, HK: 26.99 } },
+          { id: 'pokemon', title: 'Pokémon Scarlet', emoji: '⚡', grad: 'g-pokemon', wiki: 'Pokémon Scarlet and Violet', prices: { TR: 2199, JP: 5200, BR: 209.9, AR: 47900, US: 49.99, EU: 47.99, GB: 41.99, HK: 43.99 } },
+          { id: 'acnh', title: 'Animal Crossing: NH', emoji: '🏝️', grad: 'g-acnh', wiki: 'Animal Crossing: New Horizons', prices: { TR: 1999, JP: 4750, BR: 184.9, AR: 42500, US: 44.99, EU: 42.99, GB: 36.99, HK: 39.99 } },
+          { id: 'metroid', title: 'Metroid Dread', emoji: '🛸', grad: 'g-metroid', wiki: 'Metroid Dread', prices: { TR: 1999, JP: 4900, BR: 189.9, AR: 43000, US: 49.99, EU: 44.99, GB: 39.99, HK: 40.99 } },
+          { id: 'rdr2', title: 'Red Dead Redemption', emoji: '🤠', grad: 'g-rdr', poster: steamPoster(1174180), wiki: 'Red Dead Redemption', prices: { TR: 1199, JP: 3100, BR: 109.9, AR: 24900, US: 29.99, EU: 26.99, GB: 24.99, HK: 25.99 } },
+          { id: 'zelda_echo', title: 'Zelda: Echoes of Wisdom', emoji: '👑', grad: 'g-zelda', wiki: 'The Legend of Zelda: Echoes of Wisdom', prices: { TR: 2299, JP: 5300, BR: 219.9, AR: 48900, US: 52.99, EU: 49.99, GB: 44.99, HK: 46.99 } },
+          { id: 'mario_wonder', title: 'Super Mario Bros. Wonder', emoji: '🌟', grad: 'g-mario', wiki: 'Super Mario Bros. Wonder', prices: { TR: 2199, JP: 4950, BR: 204.9, AR: 46500, US: 49.99, EU: 46.99, GB: 41.99, HK: 42.99 } },
+        ],
+      };
+
+      const HUB_SECTIONS = [
+        { id: 'news', icon: '📰', bg: 'linear-gradient(135deg,#6366F1,#8B5CF6)', title: 'Güncel Haberler', desc: 'Son dakika yamalar, indirimler ve stüdyo duyuruları', count: '4 Haber' },
+        { id: 'new_releases', icon: '✨', bg: 'linear-gradient(135deg,#10B981,#06B6D4)', title: 'Yeni Çıkanlar', desc: 'Hemen fiyat karşılaştırması yapabileceğin yeni yapımlar', count: '4 Oyun' },
+        { id: 'upcoming', icon: '📅', bg: 'linear-gradient(135deg,#F59E0B,#EF4444)', title: 'Çıkacak Oyunlar', desc: 'Duyurulan çıkış tarihleri ve yerel hatırlatıcılar', count: '4 Takvim' },
+        { id: 'events', icon: '🎪', bg: 'linear-gradient(135deg,#EC4899,#F43F5E)', title: 'Fuar & Etkinlikler', desc: 'Dünya çapındaki oyun fuarları ve özel şov tarihleri', count: '4 Etkinlik' },
+        { id: 'streams', icon: '📡', bg: 'linear-gradient(135deg,#0EA5E9,#2563EB)', title: 'Yapımcı Yayınları', desc: 'Ubisoft, PlayStation, Xbox ve Nintendo canlı kanalları', count: '5 Kanal' },
+        { id: 'reviews', icon: '💬', bg: 'linear-gradient(135deg,#8B5CF6,#EC4899)', title: 'Toplu Yorumlar', desc: 'İnternetten derlenen oyuncu ve eleştirmen özetleri', count: '4 Özet' },
+        { id: 'secrets', icon: '🗺️', bg: 'linear-gradient(135deg,#14B8A6,#0284C7)', title: 'Harita & Easter Egg Rehberi', desc: 'Popüler yeni oyunlarda gizlenen sırlar, nadir eşyalar ve spoiler korumalı ipuçları', count: '3 Sır · Spoiler Korumalı', wide: true },
+      ];
+
+      const HUB_DATA = {
+        news: [
+          { tag: 'İndirim', tagType: 'mint', date: '29 Aralık 2026', title: 'Yıl Sonu Kış İndirimleri Tüm Mağazalarda Başladı', desc: 'Steam, PlayStation, Xbox ve Epic Games üzerinde Hogwarts Legacy %90, Red Dead Redemption 2 %75, Cyberpunk 2077 %70 indirimde.' },
+          { tag: 'Güncelleme', tagType: '', date: '27 Aralık 2026', title: 'Starfield Yeni Hikaye Genişlemesi Yayında', desc: 'Terran Armada içerik paketi ve uzay gemisi özelleştirme iyileştirmeleri PC ve Xbox oyuncularına açıldı.' },
+          { tag: 'Duyuru', tagType: 'amber', date: '24 Aralık 2026', title: 'PlayStation Kış Kampanyası: Spider-Man 2 ve TLOU2 Düşüşte', desc: 'PlayStation Publishing yapımlarında 15 Ocak tarihine kadar %33 ile %50 arasında fiyat avantajı sunuluyor.' },
+          { tag: 'Dünya Fiyat', tagType: 'rose', date: '22 Aralık 2026', title: 'Dünya Mağaza Kurları Güncellendi', desc: 'Xbox Mısır/Arjantin ve PS Ukrayna/Hindistan mağazalarının 29 Aralık 2026 güncel TL karşılıkları sisteme işlendi.' },
+        ],
+        new_releases: [
+          { tag: 'Yeni Çıktı', tagType: 'mint', date: '2025/2026', title: 'The Last of Us Part II Remastered (PC)', desc: 'No Return roguelike modu, DLSS 3/FSR 3.1 desteği ve yüksek kare hızlarıyla PC mağazalarında.', gameId: 'tlou2' },
+          { tag: 'Yeni Çıktı', tagType: 'mint', date: '2025/2026', title: "Marvel's Spider-Man 2 (PC)", desc: 'Brooklyn ve Queens bölgeleri, Ağ Kanatları ve ışın izleme iyileştirmeleriyle yayında.', gameId: 'spider2' },
+          { tag: 'Sezon Yeni', tagType: '', date: 'Eylül 2025', title: 'EA SPORTS FC 26', desc: 'Yenilenmiş kariyer modu, güncellenen kadrolar ve çapraz platform Ultimate Team desteği.', gameId: 'fc26' },
+          { tag: 'Popüler', tagType: 'amber', date: 'Genişletilmiş', title: 'Forza Horizon 5 (PS5 Sürümü)', desc: 'Yarış klasiği artık PlayStation, Xbox ve Steam arasında tam karşılaştırılabilir.', gameId: 'forza5' },
+        ],
+        upcoming: [
+          { id: 'rem_gta6', tag: 'Çok Beklenen', tagType: 'rose', date: '2026 / Takip', title: 'Grand Theft Auto VI', desc: 'Rockstar Games’in Vice City dönüşü. Ön sipariş fiyatları açıklandığında ilk sen haberdar ol.', gameId: 'gta6' },
+          { id: 'rem_w4', tag: 'Duyuruldu', tagType: 'amber', date: '2027 Beklentisi', title: 'The Witcher IV', desc: 'CD Projekt Red’in Unreal Engine 5 tabanlı yeni üçleme başlangıcı.' },
+          { id: 'rem_fable', tag: 'Xbox & PC', tagType: 'mint', date: '2027 Planı', title: 'Fable', desc: 'Playground Games imzalı yeni nesil Albion macerası ilk günden Game Pass’te olacak.' },
+          { id: 'rem_hl2', tag: 'Söylenti', tagType: '', date: 'Tarih Bekleniyor', title: 'Hogwarts Legacy 2', desc: 'Warner Bros. Games’in büyücülük evrenindeki devam projesi aktif geliştirmede.' },
+        ],
+        events: [
+          { tag: 'Önümüzdeki Şov', tagType: 'mint', date: 'Ocak 2027', title: 'Xbox Developer_Direct', desc: 'Bethesda, Playground Games ve stüdyolardan yeni oynanış görüntüleri ve çıkış tarihleri.' },
+          { tag: 'Büyük Fuar', tagType: 'amber', date: 'Haziran 2027', title: 'Summer Game Fest 2027', desc: 'Los Angeles merkezli dev yaz etkinliği ve Ubisoft Forward özel yayını.' },
+          { tag: 'Avrupa Fuarı', tagType: '', date: 'Ağustos 2027', title: 'Gamescom 2027 (Köln)', desc: 'Açılış gecesi canlı şovu ve yüzlerce oynanabilir demo.' },
+          { tag: 'Ödül Töreni', tagType: 'rose', date: 'Aralık 2027', title: 'The Game Awards 2027', desc: 'Yılın Oyunu ödülleri ve sürpriz dünya prömiyeri fragmanları.' },
+        ],
+        streams: [
+          { tag: 'Resmi Kanal', tagType: '', date: 'YouTube / Web', title: 'Ubisoft Forward Yayınları', desc: 'Assassin’s Creed, Far Cry ve yeni Ubisoft duyuruları için resmi kanal.', url: 'https://www.ubisoft.com/' },
+          { tag: 'Resmi Kanal', tagType: '', date: 'State of Play', title: 'PlayStation Resmi Yayınları', desc: 'PS5 özel oyunları ve yeni fragmanların tamamı.', url: 'https://www.youtube.com/@PlayStation' },
+          { tag: 'Resmi Kanal', tagType: 'mint', date: 'Showcase', title: 'Xbox Resmi Yayınları', desc: 'Developer_Direct ve Xbox Game Pass duyuruları.', url: 'https://www.youtube.com/@xbox' },
+          { tag: 'Resmi Kanal', tagType: 'rose', date: 'Direct', title: 'Nintendo Direct Yayınları', desc: 'Zelda, Mario ve yeni nesil Switch duyuruları.', url: 'https://www.youtube.com/@NintendoAmerica' },
+          { tag: 'Global Etkinlik', tagType: 'amber', date: 'Canlı Şov', title: 'Summer Game Fest Kanalı', desc: 'Tüm büyük yayıncıların ortak yaz ve kış yayınları.', url: 'https://www.summergamefest.com/' },
+        ],
+        reviews: [
+          { tag: '97 / 100 · Toplu Özet', tagType: 'mint', date: 'Steam · OpenCritic', title: 'Red Dead Redemption 2', desc: '“Yaşayan en detaylı açık dünyalardan biri. Hikaye anlatımı ve atmosfer aradan geçen yıllara rağmen rakipsiz.”' },
+          { tag: '96 / 100 · Toplu Özet', tagType: 'mint', date: 'Oyuncu & Basın', title: "Baldur's Gate 3", desc: '“Seçim özgürlüğü ve karakter derinliği yeni bir standart belirledi. Her oynayışta bambaşka sahneler sunuyor.”' },
+          { tag: '96 / 100 · Toplu Özet', tagType: 'amber', date: 'Metacritic', title: 'Elden Ring', desc: '“Keşif hissini yeniden tanımlayan başyapıt. Zorlu boss savaşları ama özgür rota seçimiyle her oyuncuyu yakalıyor.”' },
+          { tag: '94 / 100 · Toplu Özet', tagType: '', date: 'Son 30 Gün %93+', title: 'Cyberpunk 2077', desc: '“2.0 güncellemesi ve Phantom Liberty sonrası Night City artık vaadettiği tüm deneyimi pürüzsüz veriyor.”' },
+        ],
+        secrets: [
+          { id: 'sec_rdr', tag: 'Harita Sırrı', tagType: 'amber', date: 'RDR2', title: 'New Hanover Gizli UFO Kulübesi', desc: 'Emerald Ranch’in kuzeyindeki terk edilmiş ahşap kulübede gece yarısı ilginç bir olay tetikleniyor.', spoiler: 'Gece tam 02:00’de Hani’s Bethel kulübesinin içine girip tavana baktığınızda yeşil ışıklı dev bir UFO birkaç saniyeliğine belirip uzaklaşır!' },
+          { id: 'sec_cp', tag: 'Easter Egg', tagType: 'mint', date: 'Cyberpunk 2077', title: 'Night City Gizli Kojima Referansı', desc: 'Konpeki Plaza otelindeki lobi/bar bölümünde ünlü bir oyun yönetmeni oturuyor.', spoiler: 'The Heist görevi sırasında bar köşesine uğradığınızda Hideo Kojima’yı “Oshima” adıyla film projesi anlatırken görebilir ve yanına oturabilirsiniz.' },
+          { id: 'sec_bg3', tag: 'Nadir Eşya', tagType: 'rose', date: "Baldur's Gate 3", title: 'Nautiloid Gemisinde Efsanevi Alevli Kılıç', desc: 'Oyunun henüz ilk 20 dakikasında kaçmadan önce güçlü bir kılıç düşürmek mümkün.', spoiler: 'Shadowheart’a “Command: Drop” büyüsünü hazırlatıp Commander Zhalk’a kullanırsanız, Everburn Blade kılıcını boss’u kesmeden alıp 1. bölüme dev avantajla başlayabilirsiniz.' },
+        ],
+      };
+
+      /* ======================================================================
+         3. DURUM (STATE), DEPOLAMA & DOM REFERANSLARI
+         ====================================================================== */
+      function loadJson(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (err) {
+          return fallback;
+        }
+      }
+
+      function saveJson(key, value) {
+        try {
+          localStorage.setItem(key, JSON.stringify(value));
+        } catch (err) {
+          /* Depolama kısıtlı ortamlarda sessizce geç */
+        }
+      }
+
+      const state = {
+        tab: 'hub',
+        hubCategory: null,
+        worldPlatform: 'playstation',
+        platformFilter: 'all',
+        search: '',
+        sort: 'cheapest',
+        themeMode: loadJson('of_theme_mode', 'auto'),
+        favorites: loadJson('of_favorites', ['rdr2', 'hogwarts']),
+        alerts: loadJson('of_alerts', {
+          rdr2: { enabled: true, targetTry: 550 },
+          hogwarts: { enabled: true, targetTry: 300 },
+        }),
+        reminders: loadJson('of_reminders', []),
+        revealedSpoilers: {},
+        wikiPosters: loadJson('of_wiki_posters', {}),
+      };
+
+      const el = {
+        appFrame: document.getElementById('appFrame'),
+        scrollArea: document.getElementById('scrollArea'),
+        iosHeader: document.getElementById('iosHeader'),
+        headerTitle: document.getElementById('headerTitle'),
+        headerSubtitle: document.getElementById('headerSubtitle'),
+        themeToggleBtn: document.getElementById('themeToggleBtn'),
+        themeIcon: document.getElementById('themeIcon'),
+        themeLabel: document.getElementById('themeLabel'),
+        worldPlatformSwitcher: document.getElementById('worldPlatformSwitcher'),
+        ratesStrip: document.getElementById('ratesStrip'),
+        searchWrap: document.getElementById('searchWrap'),
+        searchInput: document.getElementById('searchInput'),
+        controlsRow: document.getElementById('controlsRow'),
+        platformChips: document.getElementById('platformChips'),
+        sortSegmented: document.getElementById('sortSegmented'),
+        sectionMetaBar: document.getElementById('sectionMetaBar'),
+        metaCount: document.getElementById('metaCount'),
+        metaActionBtn: document.getElementById('metaActionBtn'),
+        cardsList: document.getElementById('cardsList'),
+        emptyState: document.getElementById('emptyState'),
+        emptyEmoji: document.getElementById('emptyEmoji'),
+        emptyTitle: document.getElementById('emptyTitle'),
+        emptyDesc: document.getElementById('emptyDesc'),
+        favBadge: document.getElementById('favBadge'),
+        floatingNav: document.getElementById('floatingNav'),
+        navLiquidIndicator: document.getElementById('navLiquidIndicator'),
+        navBtns: document.querySelectorAll('.nav-btn'),
+        navWorldBtn: document.getElementById('navWorldBtn'),
+        sheetOverlay: document.getElementById('sheetOverlay'),
+        sheetBackdrop: document.getElementById('sheetBackdrop'),
+        sheetContent: document.getElementById('sheetContent'),
+        toast: document.getElementById('toast'),
+        iosNotifBanner: document.getElementById('iosNotifBanner'),
+        iosNotifTitle: document.getElementById('iosNotifTitle'),
+        iosNotifMsg: document.getElementById('iosNotifMsg'),
+        liquidRippleLayer: document.getElementById('liquidRippleLayer'),
+      };
+
+      /* ======================================================================
+         4. YARDIMCI FONKSİYONLAR, TEMA & LIQUID GLASS ETKİLEŞİMLERİ
+         ====================================================================== */
+      const sysDarkMQ = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+      let toastTimer = null;
+      let notifTimer = null;
+      let lastNotifGameId = null;
+      let lensMorphTimer = null;
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function formatTL(val) {
+        const num = Math.round(Number(val) || 0);
+        return '₺' + num.toLocaleString('tr-TR');
+      }
+
+      function formatLocal(amount, cur) {
+        const meta = CURRENCY_META[cur] || { sym: cur + ' ', dec: 0 };
+        const formatted = Number(amount).toLocaleString('tr-TR', {
+          minimumFractionDigits: meta.dec,
+          maximumFractionDigits: meta.dec,
+        });
+        return meta.sym + formatted;
+      }
+
+      function showToast(msg) {
+        if (!el.toast) return;
+        el.toast.textContent = msg;
+        el.toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          el.toast.classList.remove('show');
+        }, 2300);
+      }
+
+      function triggerIosNotification(title, msg, gameId) {
+        lastNotifGameId = gameId || null;
+        el.iosNotifTitle.textContent = title;
+        el.iosNotifMsg.textContent = msg;
+        el.iosNotifBanner.classList.add('show');
+        clearTimeout(notifTimer);
+        notifTimer = setTimeout(() => {
+          el.iosNotifBanner.classList.remove('show');
+        }, 4200);
+
+        try {
+          if ('Notification' in window && Notification.permission === 'granted') {
+            new Notification(title, { body: msg });
+          }
+        } catch (err) {
+          /* Önizleme ortamlarında sistem bildirimi engellenebilir */
+        }
+      }
+
+      function getBestOffer(game) {
+        if (!game || !Array.isArray(game.offers) || game.offers.length === 0) return null;
+        return game.offers.reduce((best, cur) => (cur.priceTry < best.priceTry ? cur : best), game.offers[0]);
+      }
+
+      function getDiscountPct(offer) {
+        if (!offer || !offer.oldTry || offer.oldTry <= offer.priceTry) return 0;
+        return Math.round(((offer.oldTry - offer.priceTry) / offer.oldTry) * 100);
+      }
+
+      function getWorldStoreUrl(platformId, region, title) {
+        const q = encodeURIComponent(title);
+        if (platformId === 'playstation') {
+          return `https://store.playstation.com/${region.locale}/search/${q}`;
+        }
+        if (platformId === 'xbox') {
+          return `https://www.xbox.com/${region.locale}/search?q=${q}`;
+        }
+        if (region.code === 'JP') return `https://store-jp.nintendo.com/search?q=${q}`;
+        if (region.code === 'BR') return `https://www.nintendo.com/pt-br/search/#q=${q}`;
+        if (region.code === 'AR') return `https://www.nintendo.com/es-ar/search/#q=${q}`;
+        if (region.code === 'GB' || region.code === 'EU') return `https://www.nintendo.com/en-gb/Search/Search-299117.html?q=${q}`;
+        return `https://www.nintendo.com/us/search/#q=${q}`;
+      }
+
+      function computeWorldSummary(platformId, game) {
+        const platCfg = WORLD_PLATFORMS[platformId];
+        const rows = platCfg.regions
+          .filter((r) => typeof game.prices[r.code] === 'number')
+          .map((region) => {
+            const raw = game.prices[region.code];
+            const rate = RATES_TO_TRY[region.cur] || 1;
+            const tl = Math.round(raw * rate);
+            return {
+              region,
+              raw,
+              tl,
+              url: getWorldStoreUrl(platformId, region, game.title),
+            };
+          })
+          .sort((a, b) => a.tl - b.tl);
+
+        const trRow = rows.find((r) => r.region.code === 'TR') || rows[0];
+        const cheapest = rows[0];
+        const trPrice = trRow ? trRow.tl : cheapest.tl;
+        const savingsTry = Math.max(0, trPrice - cheapest.tl);
+        const savingsPct = trPrice > 0 ? Math.round((savingsTry / trPrice) * 100) : 0;
+
+        return { rows, trRow, cheapest, trPrice, savingsTry, savingsPct };
+      }
+
+      function getPosterUrlForGame(game) {
+        if (!game) return '';
+        if (game.poster) return game.poster;
+        if (game.wiki && state.wikiPosters[game.wiki]) return state.wikiPosters[game.wiki];
+        return '';
+      }
+
+      function renderPosterMarkup(game) {
+        const posterUrl = getPosterUrlForGame(game);
+        const imgTag = posterUrl
+          ? `<img class="poster-img" src="${escapeHtml(posterUrl)}" alt="${escapeHtml(game.title)}" loading="lazy" referrerpolicy="no-referrer" onload="this.classList.add('loaded')" onerror="this.style.display='none'" />`
+          : '';
+        return `
+          <div class="poster-fallback ${escapeHtml(game.grad || 'g-gta')}">
+            <span class="poster-fallback-icon">${game.emoji || '🎮'}</span>
+            <span class="poster-fallback-label">${escapeHtml(game.title)}</span>
+          </div>
+          ${imgTag}
+        `;
+      }
+
+      async function hydrateWikiPosters() {
+        const titlesSet = new Set();
+        DISCOVER_GAMES.forEach((g) => {
+          if (!g.poster && g.wiki && !state.wikiPosters[g.wiki]) titlesSet.add(g.wiki);
+        });
+        Object.values(WORLD_GAMES).forEach((list) => {
+          list.forEach((g) => {
+            if (!g.poster && g.wiki && !state.wikiPosters[g.wiki]) titlesSet.add(g.wiki);
+          });
+        });
+
+        const titles = Array.from(titlesSet);
+        if (titles.length === 0) return;
+
+        try {
+          const url = `https://en.wikipedia.org/w/api.php?action=query&prop=pageimages&piprop=thumbnail&pithumbsize=420&format=json&origin=*&titles=${encodeURIComponent(titles.join('|'))}`;
+          const res = await fetch(url);
+          if (!res.ok) return;
+          const data = await res.json();
+          const pages = data && data.query && data.query.pages ? Object.values(data.query.pages) : [];
+          let updated = false;
+          pages.forEach((page) => {
+            if (page && page.title && page.thumbnail && page.thumbnail.source) {
+              state.wikiPosters[page.title] = page.thumbnail.source;
+              updated = true;
+            }
+          });
+          if (updated) {
+            saveJson('of_wiki_posters', state.wikiPosters);
+            if (state.tab === 'discover' || state.tab === 'world' || state.tab === 'favorites') {
+              renderCurrentTab();
+            }
+          }
+        } catch (err) {
+          /* Harici poster isteği engellenirse pastel kapaklar kusursuz görünmeye devam eder */
+        }
+      }
+
+      /* Otomatik Sistem Teması */
+      function applyTheme() {
+        const prefersDark = sysDarkMQ ? sysDarkMQ.matches : false;
+        const shouldDark = state.themeMode === 'dark' || (state.themeMode === 'auto' && prefersDark);
+        document.documentElement.classList.toggle('dark', shouldDark);
+
+        if (state.themeMode === 'auto') {
+          el.themeLabel.textContent = 'Oto';
+          el.themeIcon.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M12 18h.01"/></svg>`;
+        } else if (state.themeMode === 'light') {
+          el.themeLabel.textContent = 'Açık';
+          el.themeIcon.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2m-7.07-2.93 1.41-1.41m11.32-11.32 1.41-1.41M2 12h2m16 0h2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41"/></svg>`;
+        } else {
+          el.themeLabel.textContent = 'Koyu';
+          el.themeIcon.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`;
+        }
+      }
+
+      if (sysDarkMQ && sysDarkMQ.addEventListener) {
+        sysDarkMQ.addEventListener('change', () => {
+          if (state.themeMode === 'auto') {
+            applyTheme();
+            showToast(sysDarkMQ.matches ? 'Telefon teması aktif (Koyu)' : 'Telefon teması aktif (Açık)');
+          }
+        });
+      }
+
+      function cycleThemeMode() {
+        if (state.themeMode === 'auto') state.themeMode = 'light';
+        else if (state.themeMode === 'light') state.themeMode = 'dark';
+        else state.themeMode = 'auto';
+        saveJson('of_theme_mode', state.themeMode);
+        applyTheme();
+        const isDark = document.documentElement.classList.contains('dark');
+        if (state.themeMode === 'auto') {
+          showToast(`Telefon teması aktif (${isDark ? 'Koyu' : 'Açık'})`);
+        } else {
+          showToast(state.themeMode === 'dark' ? 'Koyu tema seçildi' : 'Açık tema seçildi');
+        }
+      }
+
+      function updateFavBadge() {
+        const count = state.favorites.length;
+        el.favBadge.textContent = String(count);
+        el.favBadge.classList.toggle('visible', count > 0);
+      }
+
+      function toggleFavorite(gameId, btnEl) {
+        const idx = state.favorites.indexOf(gameId);
+        const game = DISCOVER_GAMES.find((g) => g.id === gameId);
+        let added = false;
+
+        if (idx >= 0) {
+          state.favorites.splice(idx, 1);
+          showToast('Favorilerden çıkarıldı');
+        } else {
+          state.favorites.push(gameId);
+          added = true;
+          if (game && !state.alerts[gameId]) {
+            const best = getBestOffer(game);
+            const target = best ? Math.max(50, Math.round(best.priceTry * 0.85)) : 500;
+            state.alerts[gameId] = { enabled: true, targetTry: target };
+            saveJson('of_alerts', state.alerts);
+          }
+          showToast(game ? `Favorilere eklendi · 🔔 ${formatTL(state.alerts[gameId].targetTry)} alarmı aktif` : 'Favorilere eklendi');
+        }
+
+        saveJson('of_favorites', state.favorites);
+        updateFavBadge();
+
+        if (btnEl) {
+          btnEl.classList.toggle('is-fav', added);
+          btnEl.textContent = added ? '♥' : '♡';
+          btnEl.classList.remove('pop');
+          void btnEl.offsetWidth;
+          btnEl.classList.add('pop');
+        }
+      }
+
+      /* iOS 27 Liquid Glass Kayan Seçim Merceği Konum & Renk Güncelleyici */
+      function updateLiquidNavIndicator(animateMorph) {
+        const nav = el.floatingNav;
+        const indicator = el.navLiquidIndicator;
+        if (!nav || !indicator) return;
+
+        const activeBtn = nav.querySelector(`.nav-btn[data-tab="${state.tab}"]`);
+        if (!activeBtn) return;
+
+        const targetLeft = activeBtn.offsetLeft;
+        const targetWidth = activeBtn.offsetWidth;
+
+        el.navWorldBtn.classList.remove('nav-world-ps', 'nav-world-xbox', 'nav-world-nin');
+        indicator.classList.remove('tint-ps', 'tint-xbox', 'tint-nin', 'tint-fav');
+
+        if (state.tab === 'world') {
+          if (state.worldPlatform === 'playstation') {
+            indicator.classList.add('tint-ps');
+            el.navWorldBtn.classList.add('nav-world-ps');
+          } else if (state.worldPlatform === 'xbox') {
+            indicator.classList.add('tint-xbox');
+            el.navWorldBtn.classList.add('nav-world-xbox');
+          } else {
+            indicator.classList.add('tint-nin');
+            el.navWorldBtn.classList.add('nav-world-nin');
+          }
+        } else if (state.tab === 'favorites') {
+          indicator.classList.add('tint-fav');
+        }
+
+        indicator.style.width = `${targetWidth}px`;
+        if (animateMorph) {
+          indicator.style.transform = `translate3d(${targetLeft}px, 0, 0) scaleX(1.13) scaleY(0.90)`;
+          indicator.classList.remove('morphing');
+          void indicator.offsetWidth;
+          indicator.classList.add('morphing');
+          clearTimeout(lensMorphTimer);
+          lensMorphTimer = setTimeout(() => {
+            indicator.style.transform = `translate3d(${targetLeft}px, 0, 0) scaleX(1) scaleY(1)`;
+          }, 150);
+        } else {
+          indicator.style.transform = `translate3d(${targetLeft}px, 0, 0) scaleX(1) scaleY(1)`;
+        }
+      }
+
+      function applyLiquidEnterAnimations(container) {
+        if (!container) return;
+        const targets = container.querySelectorAll(
+          ':scope > *, :scope .bento-card, :scope .grid-game-card, :scope .game-card, :scope .hub-item-card, :scope .store-row, :scope .eval-card, :scope .alert-card'
+        );
+        targets.forEach((node, idx) => {
+          const delayMs = Math.min(idx * 24, 210);
+          node.style.animationDelay = `${delayMs}ms`;
+          node.classList.remove('liquid-enter');
+          void node.offsetWidth;
+          node.classList.add('liquid-enter');
+        });
+      }
+
+      function spawnLiquidRipple(targetEl, clientX, clientY) {
+        const frame = el.appFrame;
+        const layer = el.liquidRippleLayer;
+        if (!frame || !layer) return;
+
+        const frameRect = frame.getBoundingClientRect();
+        const isTargeted = Boolean(targetEl && targetEl.getBoundingClientRect);
+        const rect = isTargeted ? targetEl.getBoundingClientRect() : frameRect;
+        if (rect.width <= 0 || rect.height <= 0) return;
+
+        const clip = document.createElement('div');
+        clip.className = 'liquid-ripple-clip';
+        clip.style.left = `${rect.left - frameRect.left}px`;
+        clip.style.top = `${rect.top - frameRect.top}px`;
+        clip.style.width = `${rect.width}px`;
+        clip.style.height = `${rect.height}px`;
+
+        if (isTargeted) {
+          try {
+            clip.style.borderRadius = window.getComputedStyle(targetEl).borderRadius || '24px';
+          } catch (err) {
+            clip.style.borderRadius = '24px';
+          }
+        } else {
+          clip.style.borderRadius = '0px';
+        }
+
+        const localX = clientX - rect.left;
+        const localY = clientY - rect.top;
+        const distX = Math.max(localX, rect.width - localX);
+        const distY = Math.max(localY, rect.height - localY);
+        const maxRadius = Math.hypot(distX, distY);
+        const diameter = isTargeted ? Math.max(72, maxRadius * 2.15) : 110;
+
+        const ripple = document.createElement('span');
+        ripple.className = 'liquid-ripple';
+        ripple.style.width = `${diameter}px`;
+        ripple.style.height = `${diameter}px`;
+        ripple.style.left = `${localX}px`;
+        ripple.style.top = `${localY}px`;
+
+        const ring = document.createElement('span');
+        ring.className = 'liquid-ring';
+        const ringSize = Math.min(diameter * 0.92, isTargeted ? Math.max(rect.width, rect.height) * 1.45 : 96);
+        ring.style.width = `${ringSize}px`;
+        ring.style.height = `${ringSize}px`;
+        ring.style.left = `${localX}px`;
+        ring.style.top = `${localY}px`;
+
+        clip.appendChild(ripple);
+        clip.appendChild(ring);
+        layer.appendChild(clip);
+
+        if (
+          isTargeted &&
+          !targetEl.classList.contains('sheet-backdrop') &&
+          !targetEl.classList.contains('nav-btn') &&
+          targetEl.tagName !== 'INPUT' &&
+          targetEl.tagName !== 'SELECT'
+        ) {
+          targetEl.classList.remove('liquid-tap-bloom');
+          void targetEl.offsetWidth;
+          targetEl.classList.add('liquid-tap-bloom');
+          setTimeout(() => {
+            targetEl.classList.remove('liquid-tap-bloom');
+          }, 440);
+        }
+
+        setTimeout(() => {
+          if (clip.parentNode) clip.parentNode.removeChild(clip);
+        }, 680);
+      }
+
+      function initLiquidInteractions() {
+        if (el.appFrame) {
+          el.appFrame.addEventListener(
+            'pointerdown',
+            (e) => {
+              try {
+                const interactiveSelector = [
+                  'button', 'a', 'select', '.game-card', '.grid-game-card', '.store-row',
+                  '.bento-card', '.hub-item-card', '.ios-switch-track', '.ios-notif-banner',
+                  '.alert-preset-btn', '.theme-pill', '.chip-btn', '.world-plat-btn',
+                  '.nav-btn', '.sort-seg-btn', '.sheet-world-tab', '.spoiler-toggle-btn',
+                  '.sheet-backdrop',
+                ].join(', ');
+                const target = e.target && e.target.closest ? e.target.closest(interactiveSelector) : null;
+                spawnLiquidRipple(target, e.clientX, e.clientY);
+              } catch (err) {
+                /* Yoksay */
+              }
+            },
+            { passive: true }
+          );
+        }
+
+        const nav = el.floatingNav;
+        const indicator = el.navLiquidIndicator;
+        if (!nav || !indicator) return;
+
+        let pointerDown = false;
+        let scrubbing = false;
+        let startX = 0;
+        let activeHoverTab = null;
+
+        const getTabAtClientX = (clientX) => {
+          const btns = Array.from(el.navBtns);
+          let best = null;
+          let bestDist = Infinity;
+          btns.forEach((btn) => {
+            const r = btn.getBoundingClientRect();
+            const d = Math.abs(clientX - (r.left + r.width / 2));
+            if (d < bestDist) {
+              bestDist = d;
+              best = btn;
+            }
+          });
+          return best;
+        };
+
+        nav.addEventListener('pointerdown', (e) => {
+          pointerDown = true;
+          scrubbing = false;
+          startX = e.clientX;
+          activeHoverTab = state.tab;
+        });
+
+        window.addEventListener('pointermove', (e) => {
+          if (!pointerDown) return;
+          if (!scrubbing && Math.abs(e.clientX - startX) > 10) {
+            scrubbing = true;
+            nav.classList.add('scrubbing');
+            indicator.classList.add('scrubbing-direct');
+          }
+          if (!scrubbing) return;
+
+          const navRect = nav.getBoundingClientRect();
+          const btnWidth = indicator.offsetWidth || (navRect.width - 12) / 4;
+          const clampedLeft = Math.min(Math.max(e.clientX - navRect.left - btnWidth / 2, 6), navRect.width - btnWidth - 6);
+          indicator.style.transform = `translate3d(${clampedLeft}px, 0, 0) scaleX(1.10) scaleY(1.06)`;
+
+          const nearest = getTabAtClientX(e.clientX);
+          if (nearest && nearest.dataset.tab !== activeHoverTab) {
+            activeHoverTab = nearest.dataset.tab;
+            el.navBtns.forEach((b) => b.classList.toggle('active', b.dataset.tab === activeHoverTab));
+            indicator.classList.remove('tint-ps', 'tint-xbox', 'tint-nin', 'tint-fav');
+            if (activeHoverTab === 'world') {
+              indicator.classList.add(
+                state.worldPlatform === 'playstation' ? 'tint-ps' : state.worldPlatform === 'xbox' ? 'tint-xbox' : 'tint-nin'
+              );
+            } else if (activeHoverTab === 'favorites') {
+              indicator.classList.add('tint-fav');
+            }
+          }
+        });
+
+        const endScrub = () => {
+          if (!pointerDown) return;
+          pointerDown = false;
+          if (scrubbing) {
+            scrubbing = false;
+            nav.classList.remove('scrubbing');
+            indicator.classList.remove('scrubbing-direct');
+            if (activeHoverTab && activeHoverTab !== state.tab) {
+              switchTab(activeHoverTab);
+            } else {
+              updateLiquidNavIndicator(true);
+            }
+          }
+        };
+
+        window.addEventListener('pointerup', endScrub);
+        window.addEventListener('pointercancel', endScrub);
+        window.addEventListener('resize', () => updateLiquidNavIndicator(false));
+      }
+
+      /* Yılbaşı Dönemi (20 Aralık – 7 Ocak) Bir Kerelik 1.2 Saniyelik Kar Yağışı */
+      function triggerNewYearSnowOnce() {
+        try {
+          const now = new Date();
+          const m = now.getMonth();
+          const d = now.getDate();
+          const isNewYearSeason = (m === 11 && d >= 20) || (m === 0 && d <= 7);
+          if (!isNewYearSeason) return;
+          if (sessionStorage.getItem('of_snow_played') === '1') return;
+          sessionStorage.setItem('of_snow_played', '1');
+
+          const overlay = document.createElement('div');
+          overlay.className = 'snow-overlay';
+          for (let i = 0; i < 34; i += 1) {
+            const flake = document.createElement('span');
+            flake.className = 'snowflake';
+            const size = 3 + Math.random() * 6;
+            flake.style.width = `${size}px`;
+            flake.style.height = `${size}px`;
+            flake.style.left = `${Math.random() * 100}%`;
+            flake.style.animationDelay = `${Math.random() * 0.35}s`;
+            flake.style.animationDuration = `${0.8 + Math.random() * 0.45}s`;
+            overlay.appendChild(flake);
+          }
+          el.appFrame.appendChild(overlay);
+          setTimeout(() => overlay.classList.add('fade-out'), 950);
+          setTimeout(() => {
+            if (overlay.parentNode) overlay.parentNode.removeChild(overlay);
+          }, 1220);
+        } catch (err) {
+          /* Yoksay */
+        }
+      }
+
+      /* ======================================================================
+         5. FİLTRELEME, BAŞLIK & ÜST KONTROLLER
+         ====================================================================== */
+      function renderWorldPlatformSwitcher() {
+        el.worldPlatformSwitcher.innerHTML = Object.values(WORLD_PLATFORMS)
+          .map((p) => {
+            const activeCls = state.worldPlatform === p.id ? p.accentClass : '';
+            return `<button type="button" class="world-plat-btn ${activeCls}" data-world-plat="${p.id}">${p.icon} ${p.label}</button>`;
+          })
+          .join('');
+
+        el.worldPlatformSwitcher.querySelectorAll('.world-plat-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.worldPlatform = btn.dataset.worldPlat;
+            renderCurrentTab();
+            updateLiquidNavIndicator(true);
+          });
+        });
+      }
+
+      function renderRatesStrip() {
+        const platCfg = WORLD_PLATFORMS[state.worldPlatform];
+        el.ratesStrip.innerHTML = platCfg.rates
+          .map((cur) => {
+            const rate = RATES_TO_TRY[cur];
+            const dec = rate < 0.1 ? 4 : rate < 1 ? 3 : 2;
+            return `<span class="rate-pill">1 ${cur} = <b>₺${rate.toFixed(dec).replace('.', ',')}</b></span>`;
+          })
+          .join('');
+      }
+
+      function renderPlatformChips() {
+        el.platformChips.innerHTML = DISCOVER_PLATFORMS.map((p) => {
+          const active = state.platformFilter === p.id ? 'active' : '';
+          return `<button type="button" class="chip-btn ${active}" data-plat="${p.id}">${p.label}</button>`;
+        }).join('');
+
+        el.platformChips.querySelectorAll('.chip-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.platformFilter = btn.dataset.plat;
+            renderCurrentTab();
+          });
+        });
+      }
+
+      function renderSortOptions(mode) {
+        const options = mode === 'world'
+          ? [
+              { id: 'savings', label: 'Tasarruf %' },
+              { id: 'cheapest', label: 'En Ucuz' },
+              { id: 'alpha', label: 'A–Z' },
+            ]
+          : [
+              { id: 'cheapest', label: 'En Ucuz' },
+              { id: 'discount', label: 'İndirim %' },
+              { id: 'alpha', label: 'A–Z' },
+            ];
+
+        el.sortSegmented.innerHTML = options
+          .map((opt) => {
+            const active = state.sort === opt.id ? 'active' : '';
+            return `<button type="button" class="sort-seg-btn ${active}" role="tab" aria-selected="${state.sort === opt.id}" data-sort="${opt.id}">${opt.label}</button>`;
+          })
+          .join('');
+
+        el.sortSegmented.querySelectorAll('.sort-seg-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const nextSort = btn.dataset.sort;
+            if (state.sort === nextSort) return;
+            state.sort = nextSort;
+            renderCurrentTab();
+          });
+        });
+      }
+
+      /* ======================================================================
+         6. ALT DETAY PANELLERİ (BOTTOM SHEET) & FİYAT ALARMI BİLEŞENİ
+         ====================================================================== */
+      function closeSheet() {
+        el.sheetOverlay.classList.remove('open');
+      }
+
+      function renderAlertWidgetHTML(game, refPriceTry) {
+        const alertObj = state.alerts[game.id] || {
+          enabled: false,
+          targetTry: Math.max(50, Math.round(refPriceTry * 0.85)),
+        };
+        const minVal = Math.max(20, Math.round(refPriceTry * 0.25));
+        const maxVal = Math.max(minVal + 100, Math.round(refPriceTry * 1.15));
+        const target15 = Math.max(20, Math.round(refPriceTry * 0.85));
+        const target30 = Math.max(20, Math.round(refPriceTry * 0.70));
+        const target50 = Math.max(20, Math.round(refPriceTry * 0.50));
+
+        return `
+          <div class="alert-card" id="alertCard">
+            <div class="alert-header">
+              <div>
+                <div class="alert-title">🔔 Fiyat Düşüşü Bildirimi</div>
+                <div class="alert-desc">Belirlediğin fiyatın altına düştüğünde haber ver</div>
+              </div>
+              <label class="ios-switch" aria-label="Fiyat alarmını aç veya kapat">
+                <input type="checkbox" id="alertSwitch" ${alertObj.enabled ? 'checked' : ''} />
+                <span class="ios-switch-track"></span>
+              </label>
+            </div>
+            <div class="alert-controls" id="alertControls" style="display:${alertObj.enabled ? 'block' : 'none'};">
+              <div class="alert-target-row">
+                <span class="alert-target-label">Hedef fiyat eşiği (₺ altı):</span>
+                <input type="number" class="alert-num-input" id="alertNumInput" min="10" max="20000" value="${alertObj.targetTry}" />
+              </div>
+              <input type="range" class="alert-slider" id="alertSlider" min="${minVal}" max="${maxVal}" step="10" value="${Math.min(Math.max(alertObj.targetTry, minVal), maxVal)}" />
+              <div class="alert-presets">
+                <button type="button" class="alert-preset-btn" data-preset="${target15}">-%15 (${formatTL(target15)})</button>
+                <button type="button" class="alert-preset-btn" data-preset="${target30}">-%30 (${formatTL(target30)})</button>
+                <button type="button" class="alert-preset-btn" data-preset="${target50}">En Düşük (${formatTL(target50)})</button>
+              </div>
+              <button type="button" class="alert-test-btn" id="alertTestBtn">🔔 Fiyat Düşüşü Bildirimini Test Et</button>
+            </div>
+          </div>
+        `;
+      }
+
+      function bindAlertWidgetEvents(container, game, refPriceTry, onUpdate) {
+        const sw = container.querySelector('#alertSwitch');
+        const controls = container.querySelector('#alertControls');
+        const numInput = container.querySelector('#alertNumInput');
+        const slider = container.querySelector('#alertSlider');
+        const testBtn = container.querySelector('#alertTestBtn');
+        if (!sw) return;
+
+        const saveTarget = (val) => {
+          const safe = Math.max(10, Math.round(Number(val) || refPriceTry));
+          state.alerts[game.id] = { enabled: true, targetTry: safe };
+          saveJson('of_alerts', state.alerts);
+          if (numInput) numInput.value = String(safe);
+          if (slider) slider.value = String(Math.min(Math.max(safe, Number(slider.min)), Number(slider.max)));
+          if (onUpdate) onUpdate();
+        };
+
+        sw.addEventListener('change', () => {
+          const isOn = sw.checked;
+          const prev = state.alerts[game.id] || { targetTry: Math.max(50, Math.round(refPriceTry * 0.85)) };
+          state.alerts[game.id] = { enabled: isOn, targetTry: prev.targetTry };
+          saveJson('of_alerts', state.alerts);
+          if (controls) controls.style.display = isOn ? 'block' : 'none';
+          showToast(isOn ? `🔔 Alarm aktif: ${formatTL(prev.targetTry)} altı` : 'Fiyat alarmı kapatıldı');
+          if (isOn && 'Notification' in window && Notification.permission === 'default') {
+            try { Notification.requestPermission(); } catch (err) { /* Yoksay */ }
+          }
+          if (onUpdate) onUpdate();
+        });
+
+        if (numInput) {
+          numInput.addEventListener('input', () => saveTarget(numInput.value));
+        }
+        if (slider) {
+          slider.addEventListener('input', () => saveTarget(slider.value));
+        }
+        container.querySelectorAll('.alert-preset-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            saveTarget(btn.dataset.preset);
+            showToast(`Hedef güncellendi: ${formatTL(btn.dataset.preset)}`);
+          });
+        });
+        if (testBtn) {
+          testBtn.addEventListener('click', () => {
+            const target = state.alerts[game.id] ? state.alerts[game.id].targetTry : Math.round(refPriceTry * 0.85);
+            const drop = Math.max(10, target - 45);
+            triggerIosNotification(
+              `📉 ${game.title} Düştü!`,
+              `Hedefin ${formatTL(target)} altındaydı, şu an ${formatTL(drop)} seviyesinde!`,
+              game.id
+            );
+          });
+        }
+      }
+
+      function renderWorldRowsHTML(platformId, game) {
+        const platCfg = WORLD_PLATFORMS[platformId];
+        const info = computeWorldSummary(platformId, game);
+
+        return info.rows
+          .map((row, idx) => {
+            const isBest = idx === 0;
+            const isTr = row.region.code === 'TR';
+            const diffTry = row.tl - info.trPrice;
+            const diffPct = info.trPrice > 0 ? Math.round((Math.abs(diffTry) / info.trPrice) * 100) : 0;
+
+            let diffLabel = '';
+            let diffCls = 'ref';
+            if (isTr) {
+              diffLabel = 'TR Referans';
+              diffCls = 'ref';
+            } else if (diffTry < 0) {
+              diffLabel = `-%${diffPct} (${formatTL(Math.abs(diffTry))} kâr)`;
+              diffCls = 'cheaper';
+            } else if (diffTry > 0) {
+              diffLabel = `+%${diffPct} daha pahalı`;
+              diffCls = 'pricier';
+            } else {
+              diffLabel = 'TR ile aynı';
+            }
+
+            return `
+              <div class="store-row ${isBest ? 'is-best' : ''}">
+                <div class="store-left">
+                  <span class="store-flag">${row.region.flag}</span>
+                  <div>
+                    <div class="store-name">
+                      ${escapeHtml(row.region.name)}
+                      ${isBest ? '<span class="best-chip">EN UCUZ</span>' : ''}
+                    </div>
+                    <div class="store-sub">${escapeHtml(formatLocal(row.raw, row.region.cur))} · ${platCfg.shortLabel}</div>
+                  </div>
+                </div>
+                <div class="store-right">
+                  <div class="store-price-col">
+                    <div class="store-tl">${formatTL(row.tl)}</div>
+                    <div class="store-diff ${diffCls}">${diffLabel}</div>
+                  </div>
+                  <a class="store-go-btn ${platCfg.btnClass}" href="${escapeHtml(row.url)}" target="_blank" rel="noopener noreferrer">Git ↗</a>
+                </div>
+              </div>
+            `;
+          })
+          .join('');
+      }
+
+      function openWorldSheet(platformId, gameId) {
+        const list = WORLD_GAMES[platformId] || [];
+        const game = list.find((g) => g.id === gameId);
+        if (!game) return;
+        const platCfg = WORLD_PLATFORMS[platformId];
+        const info = computeWorldSummary(platformId, game);
+        const isFav = state.favorites.includes(game.id);
+
+        el.sheetContent.innerHTML = `
+          <div class="sheet-hero">
+            <div class="sheet-poster">${renderPosterMarkup(game)}</div>
+            <div class="sheet-hero-body">
+              <div class="sheet-title">${escapeHtml(game.title)}</div>
+              <div class="sheet-sub">${platCfg.icon} ${platCfg.label} · Dünya Fiyatları (8 Ülke)</div>
+              <div class="sheet-hero-actions">
+                <button type="button" class="sheet-fav-pill ${isFav ? 'active' : ''}" id="sheetFavBtn">
+                  ${isFav ? '♥ Favorilerde' : '♡ Favorile'}
+                </button>
+                <span class="score-pill">${info.cheapest.region.flag} En iyi: ${formatTL(info.cheapest.tl)}</span>
+              </div>
+            </div>
+            <button type="button" class="sheet-close-btn" id="sheetCloseBtn" aria-label="Kapat">✕</button>
+          </div>
+
+          <div class="eval-card">
+            <div class="eval-title">🌍 Bölge Özeti · 29 Aralık 2026 Kuru</div>
+            <div class="eval-text">
+              En uygun fiyat <b>${info.cheapest.region.flag} ${escapeHtml(info.cheapest.region.name)}</b> mağazasında
+              <b>${formatTL(info.cheapest.tl)}</b> (${escapeHtml(formatLocal(info.cheapest.raw, info.cheapest.region.cur))}).
+              ${info.savingsTry > 0
+                ? `Türkiye mağazasına (${formatTL(info.trPrice)}) göre <b>%${info.savingsPct}</b> (${formatTL(info.savingsTry)}) tasarruf sağlar.`
+                : `Şu anda en uygun bölge Türkiye mağazasıdır.`}
+            </div>
+          </div>
+
+          <div class="sheet-section-title">
+            <span>Tüm Bölgeler (Ucuzdan Pahalıya)</span>
+          </div>
+          ${renderWorldRowsHTML(platformId, game)}
+
+          ${renderAlertWidgetHTML(game, info.cheapest.tl)}
+
+          <div class="region-disclaimer">
+            ℹ️ Farklı ülke mağazalarından alışveriş yaparken hediye kartı veya bölge ayarı gerekebilir. Fiyatlar güncel kur ile otomatik TL’ye çevrilmiştir.
+          </div>
+        `;
+
+        el.sheetContent.querySelector('#sheetCloseBtn').addEventListener('click', closeSheet);
+        el.sheetContent.querySelector('#sheetFavBtn').addEventListener('click', (e) => {
+          toggleFavorite(game.id, null);
+          const nowFav = state.favorites.includes(game.id);
+          e.currentTarget.classList.toggle('active', nowFav);
+          e.currentTarget.textContent = nowFav ? '♥ Favorilerde' : '♡ Favorile';
+          renderCurrentTab();
+        });
+
+        bindAlertWidgetEvents(el.sheetContent, game, info.cheapest.tl, () => {
+          renderCurrentTab();
+        });
+
+        el.sheetOverlay.classList.add('open');
+        applyLiquidEnterAnimations(el.sheetContent);
+      }
+
+      function openDiscoverSheet(gameId, selectedWorldPlat) {
+        const game = DISCOVER_GAMES.find((g) => g.id === gameId);
+        if (!game) return;
+
+        const best = getBestOffer(game);
+        const isFav = state.favorites.includes(game.id);
+        const availableWorldPlats = Object.keys(WORLD_GAMES).filter((pid) =>
+          WORLD_GAMES[pid].some((wg) => wg.id === gameId)
+        );
+        const activeWorldPlat =
+          selectedWorldPlat && availableWorldPlats.includes(selectedWorldPlat)
+            ? selectedWorldPlat
+            : availableWorldPlats[0] || null;
+
+        const sortedOffers = [...game.offers].sort((a, b) => a.priceTry - b.priceTry);
+        const offersHTML = sortedOffers
+          .map((offer, idx) => {
+            const isBest = idx === 0;
+            const disc = getDiscountPct(offer);
+            const sub = offer.usd
+              ? `$${offer.usd.toFixed(2)} × ₺51,68`
+              : disc > 0
+              ? `Normal: ${formatTL(offer.oldTry)} (-%${disc})`
+              : 'Resmi Türkiye Mağazası';
+            const btnCls = offer.plat === 'ps' ? 'ps' : offer.plat === 'xbox' ? 'xbox' : '';
+            const icon = offer.plat === 'ps' ? '🎮' : offer.plat === 'xbox' ? '🟢' : offer.plat === 'steam' ? '💨' : '⚡';
+
+            return `
+              <div class="store-row ${isBest ? 'is-best' : ''}">
+                <div class="store-left">
+                  <span class="store-flag">${icon}</span>
+                  <div>
+                    <div class="store-name">
+                      ${escapeHtml(offer.name)}
+                      ${isBest ? '<span class="best-chip">EN UCUZ</span>' : ''}
+                    </div>
+                    <div class="store-sub">${escapeHtml(sub)}</div>
+                  </div>
+                </div>
+                <div class="store-right">
+                  <div class="store-price-col">
+                    <div class="store-tl">${formatTL(offer.priceTry)}</div>
+                    ${disc > 0 ? `<div class="store-diff cheaper">-%${disc} indirim</div>` : `<div class="store-diff ref">Liste Fiyatı</div>`}
+                  </div>
+                  <a class="store-go-btn ${btnCls}" href="${escapeHtml(offer.url)}" target="_blank" rel="noopener noreferrer">Mağaza ↗</a>
+                </div>
+              </div>
+            `;
+          })
+          .join('');
+
+        let worldBlockHTML = '';
+        if (activeWorldPlat) {
+          const wGame = WORLD_GAMES[activeWorldPlat].find((wg) => wg.id === gameId);
+          const tabsHTML = availableWorldPlats
+            .map((pid) => {
+              const p = WORLD_PLATFORMS[pid];
+              return `<button type="button" class="sheet-world-tab ${pid === activeWorldPlat ? 'active' : ''}" data-sw-plat="${pid}">${p.icon} ${p.label}</button>`;
+            })
+            .join('');
+
+          worldBlockHTML = `
+            <div class="sheet-section-title">
+              <span>🌍 Dünya Mağaza Fiyatları (8 Ülke · TL)</span>
+            </div>
+            <div class="sheet-world-tabs">${tabsHTML}</div>
+            ${renderWorldRowsHTML(activeWorldPlat, wGame)}
+          `;
+        }
+
+        el.sheetContent.innerHTML = `
+          <div class="sheet-hero">
+            <div class="sheet-poster">${renderPosterMarkup(game)}</div>
+            <div class="sheet-hero-body">
+              <div class="sheet-title">${escapeHtml(game.title)}</div>
+              <div class="sheet-sub">${escapeHtml(game.genre)}</div>
+              <div class="sheet-hero-actions">
+                <button type="button" class="sheet-fav-pill ${isFav ? 'active' : ''}" id="sheetFavBtn">
+                  ${isFav ? '♥ Favorilerde' : '♡ Favorile'}
+                </button>
+                <span class="score-pill">⭐ ${game.score}/100</span>
+              </div>
+            </div>
+            <button type="button" class="sheet-close-btn" id="sheetCloseBtn" aria-label="Kapat">✕</button>
+          </div>
+
+          <div class="eval-card">
+            <div class="eval-title">💡 Fiyat Değerlendirmesi</div>
+            <div class="eval-text">${escapeHtml(game.evalNote)}</div>
+          </div>
+
+          ${worldBlockHTML}
+
+          <div class="sheet-section-title">
+            <span>🇹🇷 Türkiye Mağaza Fiyatları</span>
+          </div>
+          ${offersHTML}
+
+          ${renderAlertWidgetHTML(game, best ? best.priceTry : 1000)}
+        `;
+
+        el.sheetContent.querySelector('#sheetCloseBtn').addEventListener('click', closeSheet);
+        el.sheetContent.querySelector('#sheetFavBtn').addEventListener('click', (e) => {
+          toggleFavorite(game.id, null);
+          const nowFav = state.favorites.includes(game.id);
+          e.currentTarget.classList.toggle('active', nowFav);
+          e.currentTarget.textContent = nowFav ? '♥ Favorilerde' : '♡ Favorile';
+          renderCurrentTab();
+        });
+
+        el.sheetContent.querySelectorAll('.sheet-world-tab').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            openDiscoverSheet(gameId, btn.dataset.swPlat);
+          });
+        });
+
+        bindAlertWidgetEvents(el.sheetContent, game, best ? best.priceTry : 1000, () => {
+          renderCurrentTab();
+        });
+
+        el.sheetOverlay.classList.add('open');
+        applyLiquidEnterAnimations(el.sheetContent);
+      }
+
+      /* ======================================================================
+         7. EKRAN OLUŞTURUCULAR (GÜNDEM, KEŞFET, DÜNYA, FAVORİLER)
+         ====================================================================== */
+      function renderHubBentoHTML() {
+        return `
+          <div class="bento-grid">
+            ${HUB_SECTIONS.map((sec) => {
+              if (sec.wide) {
+                return `
+                  <div class="bento-card wide" data-hub-cat="${sec.id}">
+                    <div class="bento-icon-wrap" style="background:${sec.bg};">${sec.icon}</div>
+                    <div class="bento-body">
+                      <div class="bento-title">${escapeHtml(sec.title)}</div>
+                      <div class="bento-desc">${escapeHtml(sec.desc)}</div>
+                      <span class="bento-count">${escapeHtml(sec.count)}</span>
+                    </div>
+                    <span class="bento-arrow">›</span>
+                  </div>
+                `;
+              }
+              return `
+                <div class="bento-card" data-hub-cat="${sec.id}">
+                  <div>
+                    <div class="bento-icon-wrap" style="background:${sec.bg};">${sec.icon}</div>
+                    <div class="bento-title">${escapeHtml(sec.title)}</div>
+                    <div class="bento-desc">${escapeHtml(sec.desc)}</div>
+                  </div>
+                  <span class="bento-count">${escapeHtml(sec.count)}</span>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+      }
+
+      function renderHubCategoryHTML(catId) {
+        const meta = HUB_SECTIONS.find((s) => s.id === catId);
+        const items = HUB_DATA[catId] || [];
+
+        const itemsHTML = items
+          .map((item) => {
+            let actionsHTML = '';
+            if (item.gameId) {
+              actionsHTML += `<button type="button" class="hub-action-btn solid" data-open-discover="${item.gameId}">💰 Fiyatları Gör</button>`;
+            }
+            if (catId === 'upcoming' && item.id) {
+              const reminded = state.reminders.includes(item.id);
+              actionsHTML += `<button type="button" class="hub-action-btn ${reminded ? 'reminded' : ''}" data-remind-id="${item.id}">${reminded ? '✓ Hatırlatıcı Açık' : '🔔 Hatırlat'}</button>`;
+            }
+            if (item.url) {
+              actionsHTML += `<a class="hub-action-btn solid" href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">Resmi Kanala Git ↗</a>`;
+            }
+
+            let spoilerHTML = '';
+            if (item.spoiler) {
+              const revealed = Boolean(state.revealedSpoilers[item.id]);
+              spoilerHTML = `
+                <div class="spoiler-box ${revealed ? '' : 'blurred'}" id="sp_${item.id}">${escapeHtml(item.spoiler)}</div>
+                <button type="button" class="spoiler-toggle-btn" data-spoiler-id="${item.id}">
+                  ${revealed ? '🙈 Spoiler’ı Gizle' : '👁️ Spoiler’ı Göster'}
+                </button>
+              `;
+            }
+
+            return `
+              <article class="hub-item-card">
+                <div class="hub-item-top">
+                  <span class="hub-tag ${item.tagType || ''}">${escapeHtml(item.tag)}</span>
+                  <span class="hub-date">${escapeHtml(item.date)}</span>
+                </div>
+                <h3 class="hub-item-title">${escapeHtml(item.title)}</h3>
+                <p class="hub-item-desc">${escapeHtml(item.desc)}</p>
+                ${spoilerHTML}
+                ${actionsHTML ? `<div class="hub-item-actions">${actionsHTML}</div>` : ''}
+              </article>
+            `;
+          })
+          .join('');
+
+        return `
+          <div class="hub-sub-header">
+            <button type="button" class="hub-back-btn" id="hubBackBtn">‹ Gündem</button>
+            <h2 class="hub-sub-title">${meta ? meta.icon + ' ' + escapeHtml(meta.title) : 'Gündem'}</h2>
+          </div>
+          ${itemsHTML}
+        `;
+      }
+
+      function bindHubEvents() {
+        el.cardsList.querySelectorAll('.bento-card').forEach((card) => {
+          card.addEventListener('click', () => {
+            state.hubCategory = card.dataset.hubCat;
+            el.scrollArea.scrollTop = 0;
+            renderCurrentTab();
+          });
+        });
+
+        const backBtn = el.cardsList.querySelector('#hubBackBtn');
+        if (backBtn) {
+          backBtn.addEventListener('click', () => {
+            state.hubCategory = null;
+            el.scrollArea.scrollTop = 0;
+            renderCurrentTab();
+          });
+        }
+
+        el.cardsList.querySelectorAll('[data-open-discover]').forEach((btn) => {
+          btn.addEventListener('click', () => openDiscoverSheet(btn.dataset.openDiscover));
+        });
+
+        el.cardsList.querySelectorAll('[data-remind-id]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const rid = btn.dataset.remindId;
+            const idx = state.reminders.indexOf(rid);
+            if (idx >= 0) {
+              state.reminders.splice(idx, 1);
+              showToast('Çıkış hatırlatıcısı kapatıldı');
+            } else {
+              state.reminders.push(rid);
+              showToast('🔔 Çıkış tarihi hatırlatıcısı eklendi');
+            }
+            saveJson('of_reminders', state.reminders);
+            renderCurrentTab();
+          });
+        });
+
+        el.cardsList.querySelectorAll('[data-spoiler-id]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const sid = btn.dataset.spoilerId;
+            state.revealedSpoilers[sid] = !state.revealedSpoilers[sid];
+            renderCurrentTab();
+          });
+        });
+      }
+
+      function bindCardEvents() {
+        el.cardsList.querySelectorAll('[data-discover-card]').forEach((card) => {
+          card.addEventListener('click', (e) => {
+            if (e.target.closest('.grid-fav-btn') || e.target.closest('.card-fav-circle')) return;
+            openDiscoverSheet(card.dataset.discoverCard);
+          });
+        });
+
+        el.cardsList.querySelectorAll('[data-world-card]').forEach((card) => {
+          card.addEventListener('click', (e) => {
+            if (e.target.closest('.grid-fav-btn')) return;
+            openWorldSheet(state.worldPlatform, card.dataset.worldCard);
+          });
+        });
+
+        el.cardsList.querySelectorAll('[data-fav-toggle]').forEach((btn) => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            toggleFavorite(btn.dataset.favToggle, btn);
+            if (state.tab === 'favorites') {
+              renderCurrentTab();
+            }
+          });
+        });
+      }
+
+      function renderCurrentTab() {
+        let html = '';
+        let isEmpty = false;
+        el.metaActionBtn.style.display = 'none';
+
+        if (state.tab === 'hub') {
+          el.iosHeader.classList.add('is-compact');
+          el.headerTitle.textContent = 'Oyun Gündemi';
+          el.headerSubtitle.textContent = 'Haberler · Çıkış Tarihleri · Fuarlar · Sırlar';
+          el.worldPlatformSwitcher.style.display = 'none';
+          el.ratesStrip.style.display = 'none';
+          el.searchWrap.style.display = 'none';
+          el.controlsRow.style.display = 'none';
+          el.metaCount.textContent = state.hubCategory ? 'Alt Bölüm' : '7 Etkileşimli Pencere';
+          html = state.hubCategory ? renderHubCategoryHTML(state.hubCategory) : renderHubBentoHTML();
+        } else if (state.tab === 'discover') {
+          el.iosHeader.classList.remove('is-compact');
+          el.headerTitle.textContent = 'Keşfet';
+          el.headerSubtitle.textContent = '4 Sütunlu Fiyat Karşılaştırma · Tıkla & Dünya Fiyatını Gör';
+          el.worldPlatformSwitcher.style.display = 'none';
+          el.ratesStrip.style.display = 'none';
+          el.searchWrap.style.display = 'block';
+          el.controlsRow.style.display = 'flex';
+          el.platformChips.style.display = 'flex';
+          el.searchInput.placeholder = 'Oyun veya tür ara...';
+
+          renderPlatformChips();
+          renderSortOptions('discover');
+
+          const q = state.search.trim().toLowerCase();
+          const filtered = DISCOVER_GAMES.filter((g) => {
+            const matchQ = !q || g.title.toLowerCase().includes(q) || g.genre.toLowerCase().includes(q);
+            const matchP = state.platformFilter === 'all' || g.offers.some((o) => o.plat === state.platformFilter);
+            return matchQ && matchP;
+          }).sort((a, b) => {
+            const bestA = getBestOffer(a);
+            const bestB = getBestOffer(b);
+            if (state.sort === 'discount') return getDiscountPct(bestB) - getDiscountPct(bestA);
+            if (state.sort === 'alpha') return a.title.localeCompare(b.title, 'tr');
+            return (bestA ? bestA.priceTry : 0) - (bestB ? bestB.priceTry : 0);
+          });
+
+          el.metaCount.textContent = `${filtered.length} oyun · 4×${Math.ceil(filtered.length / 4)} ızgara`;
+          if (filtered.length === 0) {
+            isEmpty = true;
+            el.emptyEmoji.textContent = '🔍';
+            el.emptyTitle.textContent = 'Oyun bulunamadı';
+            el.emptyDesc.textContent = 'Arama kelimesini veya platform filtresini değiştirip tekrar dene.';
+          } else {
+            html = `<div class="games-grid-4">
+              ${filtered
+                .map((g) => {
+                  const best = getBestOffer(g);
+                  const disc = getDiscountPct(best);
+                  const isFav = state.favorites.includes(g.id);
+                  const alertObj = state.alerts[g.id];
+                  const badgeHtml = g.isUpcoming
+                    ? `<span class="grid-badge track">Takip</span>`
+                    : disc > 0
+                    ? `<span class="grid-badge">-%${disc}</span>`
+                    : '';
+                  return `
+                    <article class="grid-game-card" data-discover-card="${g.id}">
+                      <div class="grid-poster-box">
+                        ${renderPosterMarkup(g)}
+                        ${alertObj && alertObj.enabled ? `<span class="grid-alert-dot" title="Alarm aktif">🔔</span>` : ''}
+                        <button type="button" class="grid-fav-btn ${isFav ? 'is-fav' : ''}" data-fav-toggle="${g.id}" aria-label="Favori">${isFav ? '♥' : '♡'}</button>
+                        ${badgeHtml}
+                      </div>
+                      <div class="grid-info">
+                        <div class="grid-title">${escapeHtml(g.title)}</div>
+                        <div class="grid-price ${disc > 0 ? 'is-mint' : ''}">${formatTL(best ? best.priceTry : 0)}</div>
+                        <div class="grid-sub-tag">${g.offers.length} mağaza</div>
+                      </div>
+                    </article>
+                  `;
+                })
+                .join('')}
+            </div>`;
+          }
+        } else if (state.tab === 'world') {
+          const platCfg = WORLD_PLATFORMS[state.worldPlatform];
+          el.iosHeader.classList.remove('is-compact');
+          el.headerTitle.textContent = 'Dünya Fiyatları';
+          el.headerSubtitle.textContent = `${platCfg.icon} ${platCfg.label} · 8 Ülke Otomatik TL Karşılaştırma`;
+          el.worldPlatformSwitcher.style.display = 'grid';
+          el.ratesStrip.style.display = 'flex';
+          el.searchWrap.style.display = 'block';
+          el.controlsRow.style.display = 'flex';
+          el.platformChips.style.display = 'none';
+          el.searchInput.placeholder = `${platCfg.label} oyunlarında ara...`;
+
+          renderWorldPlatformSwitcher();
+          renderRatesStrip();
+          renderSortOptions('world');
+
+          const q = state.search.trim().toLowerCase();
+          const list = (WORLD_GAMES[state.worldPlatform] || [])
+            .map((g) => ({ game: g, info: computeWorldSummary(state.worldPlatform, g) }))
+            .filter(({ game }) => !q || game.title.toLowerCase().includes(q))
+            .sort((a, b) => {
+              if (state.sort === 'cheapest') return a.info.cheapest.tl - b.info.cheapest.tl;
+              if (state.sort === 'alpha') return a.game.title.localeCompare(b.game.title, 'tr');
+              return b.info.savingsPct - a.info.savingsPct;
+            });
+
+          el.metaCount.textContent = `${list.length} ${platCfg.label} oyunu · 8 bölge`;
+          if (list.length === 0) {
+            isEmpty = true;
+            el.emptyEmoji.textContent = '🌍';
+            el.emptyTitle.textContent = 'Oyun bulunamadı';
+            el.emptyDesc.textContent = 'Arama kutusunu temizleyerek tüm bölge fiyatlarını görebilirsin.';
+          } else {
+            html = `<div class="games-grid-4">
+              ${list
+                .map(({ game, info }) => {
+                  const isFav = state.favorites.includes(game.id);
+                  const isTrCheapest = info.cheapest.region.code === 'TR';
+                  const badgeCls = isTrCheapest ? 'tr-best' : platCfg.badgeClass;
+                  const badgeTxt = isTrCheapest
+                    ? '🇹🇷 TR'
+                    : `${info.cheapest.region.flag} -%${info.savingsPct}`;
+                  return `
+                    <article class="grid-game-card" data-world-card="${game.id}">
+                      <div class="grid-poster-box">
+                        ${renderPosterMarkup(game)}
+                        <button type="button" class="grid-fav-btn ${isFav ? 'is-fav' : ''}" data-fav-toggle="${game.id}" aria-label="Favori">${isFav ? '♥' : '♡'}</button>
+                        <span class="grid-badge ${badgeCls}">${badgeTxt}</span>
+                      </div>
+                      <div class="grid-info">
+                        <div class="grid-title">${escapeHtml(game.title)}</div>
+                        <div class="grid-price is-mint">${formatTL(info.cheapest.tl)}</div>
+                        <div class="grid-sub-tag">TR: ${formatTL(info.trPrice)}</div>
+                      </div>
+                    </article>
+                  `;
+                })
+                .join('')}
+            </div>`;
+          }
+        } else if (state.tab === 'favorites') {
+          el.iosHeader.classList.add('is-compact');
+          el.headerTitle.textContent = 'Favorilerim';
+          el.headerSubtitle.textContent = 'Cihazında kayıtlı oyunlar ve aktif fiyat alarmları';
+          el.worldPlatformSwitcher.style.display = 'none';
+          el.ratesStrip.style.display = 'none';
+          el.searchWrap.style.display = 'none';
+          el.controlsRow.style.display = 'none';
+
+          const favGames = state.favorites
+            .map((id) => DISCOVER_GAMES.find((g) => g.id === id))
+            .filter(Boolean);
+
+          el.metaCount.textContent = `${favGames.length} kayıtlı oyun`;
+          if (favGames.length > 0) {
+            el.metaActionBtn.style.display = 'inline-flex';
+            el.metaActionBtn.textContent = '🔔 Düşüş Testi';
+            html = `<div class="cards-stack">
+              ${favGames
+                .map((g) => {
+                  const best = getBestOffer(g);
+                  const disc = getDiscountPct(best);
+                  const alertObj = state.alerts[g.id];
+                  return `
+                    <article class="game-card" data-discover-card="${g.id}">
+                      <div class="card-poster-thumb">${renderPosterMarkup(g)}</div>
+                      <div class="card-main">
+                        <h3 class="card-title">${escapeHtml(g.title)}</h3>
+                        <p class="card-meta">${escapeHtml(g.genre)} · ${best ? escapeHtml(best.name) : ''}</p>
+                        <div class="card-pills">
+                          ${disc > 0 ? `<span class="mini-pill mint">-%${disc} indirim</span>` : ''}
+                          ${alertObj && alertObj.enabled ? `<span class="mini-pill amber">🔔 ${formatTL(alertObj.targetTry)} altı</span>` : `<span class="mini-pill">Alarm kapalı</span>`}
+                        </div>
+                      </div>
+                      <div class="card-right">
+                        <span class="card-price-big">${formatTL(best ? best.priceTry : 0)}</span>
+                        <button type="button" class="card-fav-circle" data-fav-toggle="${g.id}" aria-label="Favoriden çıkar">♥</button>
+                      </div>
+                    </article>
+                  `;
+                })
+                .join('')}
+            </div>`;
+          } else {
+            isEmpty = true;
+            el.emptyEmoji.textContent = '💜';
+            el.emptyTitle.textContent = 'Henüz favori oyun yok';
+            el.emptyDesc.textContent = 'Keşfet veya Dünya sekmesinden beğendiğin oyunların kalbine dokunarak fiyat alarmı kurabilirsin.';
+          }
+        }
+
+        if (isEmpty) {
+          el.cardsList.innerHTML = '';
+          el.emptyState.style.display = 'block';
+        } else {
+          el.emptyState.style.display = 'none';
+          el.cardsList.innerHTML = html;
+          applyLiquidEnterAnimations(el.cardsList);
+          bindCardEvents();
+          if (state.tab === 'hub') {
+            bindHubEvents();
+          }
+        }
+      }
+
+      function switchTab(tabName) {
+        if (tabName === 'hub' && state.tab === 'hub') {
+          state.hubCategory = null;
+        }
+        state.tab = tabName;
+        if (tabName === 'world' && state.sort === 'discount') state.sort = 'savings';
+        if (tabName === 'discover' && state.sort === 'savings') state.sort = 'cheapest';
+        el.navBtns.forEach((b) => {
+          b.classList.toggle('active', b.dataset.tab === tabName);
+        });
+        el.scrollArea.scrollTop = 0;
+        renderCurrentTab();
+        updateLiquidNavIndicator(true);
+      }
+
+      /* ======================================================================
+         8. OLAY DİNLEYİCİLERİ & BAŞLATMA
+         ====================================================================== */
+      el.themeToggleBtn.addEventListener('click', cycleThemeMode);
+
+      el.navBtns.forEach((btn) => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      el.searchInput.addEventListener('input', () => {
+        state.search = el.searchInput.value;
+        renderCurrentTab();
+      });
+
+      el.sheetBackdrop.addEventListener('click', closeSheet);
+
+      el.metaActionBtn.addEventListener('click', () => {
+        const firstId = state.favorites[0];
+        const game = DISCOVER_GAMES.find((g) => g.id === firstId);
+        if (!game) return;
+        const alertObj = state.alerts[firstId];
+        const target = alertObj ? alertObj.targetTry : 500;
+        triggerIosNotification(
+          `📉 Fiyat Düştü: ${game.title}`,
+          `Takip eşiğin ${formatTL(target)} altındaydı, yeni indirim yakalandı!`,
+          game.id
+        );
+      });
+
+      el.iosNotifBanner.addEventListener('click', () => {
+        el.iosNotifBanner.classList.remove('show');
+        if (lastNotifGameId) {
+          openDiscoverSheet(lastNotifGameId);
+        }
+      });
+
+      // İlk yükleme
+      try {
+        applyTheme();
+        updateFavBadge();
+        initLiquidInteractions();
+        renderCurrentTab();
+        requestAnimationFrame(() => updateLiquidNavIndicator(false));
+        window.addEventListener('load', () => updateLiquidNavIndicator(false));
+        hydrateWikiPosters();
+        triggerNewYearSnowOnce();
+      } catch (err) {
+        console.error('OyunFiyat başlatma hatası:', err);
+      }
+    })();
+  </script>
+</body>
+</html>
